@@ -3,17 +3,35 @@ import type { Stack } from '../engine/index';
 import { currentCard } from '../engine/index';
 import ButtonComponent from './ButtonComponent';
 import FieldComponent from './FieldComponent';
+import type { ObjectDragHandlers } from './useObjectDrag';
 
 interface CardViewProps {
   stack: Stack;
   onFieldChange: (cardId: string, fieldId: string, text: string) => void;
   onButtonClick: (cardId: string, buttonId: string) => void;
+  mode?: 'browse' | 'author';
+  selectedId?: string | null;
+  onObjectSelect?: (id: string) => void;
+  onCanvasBackgroundClick?: () => void;
 }
+
+type Props = CardViewProps & ObjectDragHandlers;
 
 const CANVAS_WIDTH = 512;
 const CANVAS_HEIGHT = 342;
 
-function CardView({ stack, onFieldChange, onButtonClick }: CardViewProps): JSX.Element {
+function CardView({
+  stack,
+  onFieldChange,
+  onButtonClick,
+  mode = 'browse',
+  selectedId = null,
+  onObjectSelect,
+  onCanvasBackgroundClick,
+  onObjectDrag,
+  onObjectDragEnd,
+  onObjectArrowMove,
+}: Props): JSX.Element {
   const card = stack.cards.length > 0 ? currentCard(stack) : null;
 
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -81,6 +99,11 @@ function CardView({ stack, onFieldChange, onButtonClick }: CardViewProps): JSX.E
           boxSizing: 'border-box',
         }}
         aria-label={card.name}
+        onClick={(e) => {
+          if (mode === 'author' && e.target === e.currentTarget) {
+            onCanvasBackgroundClick?.();
+          }
+        }}
       >
         {card.buttons.map((button) => (
           <ButtonComponent
@@ -88,6 +111,13 @@ function CardView({ stack, onFieldChange, onButtonClick }: CardViewProps): JSX.E
             button={button}
             cardId={card.id}
             onClick={onButtonClick}
+            mode={mode}
+            selected={selectedId === button.id}
+            onSelect={onObjectSelect}
+            scale={scale}
+            onObjectDrag={onObjectDrag}
+            onObjectDragEnd={onObjectDragEnd}
+            onObjectArrowMove={onObjectArrowMove}
           />
         ))}
         {card.fields.map((field) => (
@@ -97,6 +127,13 @@ function CardView({ stack, onFieldChange, onButtonClick }: CardViewProps): JSX.E
             cardId={card.id}
             stack={stack}
             onChange={onFieldChange}
+            mode={mode}
+            selected={selectedId === field.id}
+            onSelect={onObjectSelect}
+            scale={scale}
+            onObjectDrag={onObjectDrag}
+            onObjectDragEnd={onObjectDragEnd}
+            onObjectArrowMove={onObjectArrowMove}
           />
         ))}
       </div>

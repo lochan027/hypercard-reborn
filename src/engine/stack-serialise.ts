@@ -15,3 +15,8 @@ export function loadStack(json: string): Result<Stack, EngineError> {
   }
   return validateStack(parsed);
 }
+
+/** Parses and validates user-supplied stack text (e.g. an imported file). Never throws. */
+export function importStackFromText(text: string): Result<Stack, EngineError> {
+  return loadStack(text);
+}

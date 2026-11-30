@@ -65,7 +65,20 @@ export {
 } from './stack-runtime';
 
 // Serialiser
-export { saveStack, loadStack } from './stack-serialise';
+export { saveStack, loadStack, importStackFromText } from './stack-serialise';
+
+// Stack editor
+export {
+  addButton,
+  addField,
+  deleteObject,
+  addCard,
+  deleteCard,
+  moveObject,
+  renameObject,
+  setFieldTextValue,
+  setObjectScript,
+} from './stack-editor';
 
 // Validator
 export { validateStack } from './stack-validate';

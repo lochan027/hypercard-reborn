@@ -14,6 +14,7 @@ import { describe, it, expect, vi, afterEach, beforeAll } from 'vitest';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
+import userEvent from '@testing-library/user-event';
 import { MenuBar } from '../MenuBar';
 
 // Tell React that this environment supports act() — suppresses the dev warning.
@@ -87,6 +88,71 @@ describe('MenuBar — navigation callbacks', () => {
 
     expect(onNext).toHaveBeenCalledOnce();
     expect(onPrev).not.toHaveBeenCalled();
+  });
+});
+
+describe('MenuBar — mode toggle (author-mode Requirements 1.1, 1.2)', () => {
+  const props = { ...DEFAULT_PROPS, onPrev: vi.fn(), onNext: vi.fn() };
+  const getSwitch = (c: HTMLElement) => c.querySelector<HTMLButtonElement>('[role="switch"]')!;
+
+  it('renders a native button switch with accessible name "Author mode"', () => {
+    const { container } = render(<MenuBar {...props} mode="browse" onToggleMode={vi.fn()} />);
+    const sw = getSwitch(container);
+    expect(sw).not.toBeNull();
+    expect(sw.tagName.toLowerCase()).toBe('button');
+    expect(sw.getAttribute('aria-label')).toBe('Author mode');
+    expect(sw.disabled).toBe(false);
+  });
+
+  it('reflects browse mode', () => {
+    const { container } = render(<MenuBar {...props} mode="browse" onToggleMode={vi.fn()} />);
+    const sw = getSwitch(container);
+    expect(sw.getAttribute('aria-checked')).toBe('false');
+    expect(sw.textContent).toBe('Browse');
+  });
+
+  it('reflects author mode', () => {
+    const { container } = render(<MenuBar {...props} mode="author" onToggleMode={vi.fn()} />);
+    const sw = getSwitch(container);
+    expect(sw.getAttribute('aria-checked')).toBe('true');
+    expect(sw.textContent).toBe('Author');
+  });
+
+  it('defaults to browse when mode is omitted', () => {
+    const { container } = render(<MenuBar {...props} onToggleMode={vi.fn()} />);
+    expect(getSwitch(container).getAttribute('aria-checked')).toBe('false');
+  });
+
+  it('renders no toggle when onToggleMode is not provided', () => {
+    const { container } = render(<MenuBar {...props} />);
+    expect(container.querySelector('[role="switch"]')).toBeNull();
+  });
+
+  it('calls onToggleMode on click', () => {
+    const onToggleMode = vi.fn();
+    const { container } = render(<MenuBar {...props} mode="browse" onToggleMode={onToggleMode} />);
+    act(() => {
+      getSwitch(container).click();
+    });
+    expect(onToggleMode).toHaveBeenCalledOnce();
+  });
+
+  it('calls onToggleMode when activated with Enter', async () => {
+    const onToggleMode = vi.fn();
+    const { container } = render(<MenuBar {...props} mode="browse" onToggleMode={onToggleMode} />);
+    const sw = getSwitch(container);
+    sw.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(onToggleMode).toHaveBeenCalledOnce();
+  });
+
+  it('calls onToggleMode when activated with Space', async () => {
+    const onToggleMode = vi.fn();
+    const { container } = render(<MenuBar {...props} mode="browse" onToggleMode={onToggleMode} />);
+    const sw = getSwitch(container);
+    sw.focus();
+    await userEvent.keyboard(' ');
+    expect(onToggleMode).toHaveBeenCalledOnce();
   });
 });
 

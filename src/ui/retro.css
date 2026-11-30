@@ -26,9 +26,42 @@
   color: var(--hc-white);
 }
 
+.hc-button:disabled {
+  /* 1-bit "dimmed" look: dashed border and dithered background, still black on white */
+  border-style: dashed;
+  background-image: repeating-conic-gradient(var(--hc-black) 0% 25%, var(--hc-white) 0% 50%);
+  background-size: 2px 2px;
+  color: var(--hc-black);
+  text-shadow: 1px 0 var(--hc-white), -1px 0 var(--hc-white), 0 1px var(--hc-white), 0 -1px var(--hc-white);
+  cursor: not-allowed;
+}
+
+.hc-button:disabled:hover {
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+}
+
 .hc-button:focus {
   outline: 2px solid var(--hc-black);
   outline-offset: 1px;
+}
+
+/* The menu bar is black, so a black focus outline would be invisible there. */
+.hc-menu-bar .hc-button:focus {
+  outline: 2px solid var(--hc-white);
+  outline-offset: 0;
+}
+
+/* Toolbar error message (author mode) */
+.hc-alert {
+  margin: 0;
+  padding: 2px 8px;
+  border: var(--hc-border);
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+  font-family: var(--hc-font);
+  font-size: 12px;
+  font-weight: bold;
 }
 
 /* Base reset for textareas (fields) in the card canvas */
@@ -48,4 +81,109 @@
 .hc-textarea:focus {
   outline: 2px solid var(--hc-black);
   outline-offset: 1px;
+}
+
+/* Author-mode side panel */
+.hc-side-panel {
+  width: 220px;
+  flex-shrink: 0;
+  border-left: var(--hc-border);
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+  font-family: var(--hc-font);
+  font-size: 12px;
+  overflow-y: auto;
+}
+
+.hc-side-panel-title {
+  padding: 2px 6px;
+  font-weight: bold;
+  border-bottom: var(--hc-border);
+  color: var(--hc-black);
+  background-color: var(--hc-white);
+  background-image:
+    linear-gradient(45deg, var(--hc-black) 25%, transparent 25%, transparent 75%, var(--hc-black) 75%),
+    linear-gradient(45deg, var(--hc-black) 25%, transparent 25%, transparent 75%, var(--hc-black) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+.hc-side-panel-title span {
+  background-color: var(--hc-white);
+  padding: 0 4px;
+}
+
+.hc-side-panel-body {
+  padding: 8px;
+}
+
+.hc-side-panel-label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.hc-side-panel-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 2px;
+}
+
+.hc-side-panel-error {
+  border: var(--hc-border);
+  padding: 2px 4px;
+  font-weight: bold;
+}
+
+/* Script editor (author mode) */
+.hc-script-editor {
+  margin-top: 2px;
+}
+
+.hc-script-editor-row {
+  display: flex;
+  border: var(--hc-border);
+  background-color: var(--hc-white);
+}
+
+.hc-script-gutter {
+  overflow: hidden;
+  height: 12em;
+  padding: 2px 4px;
+  box-sizing: border-box;
+  border-right: var(--hc-border);
+  text-align: right;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+  user-select: none;
+}
+
+.hc-script-gutter-line {
+  height: 1.2em;
+}
+
+.hc-script-editor .hc-script-textarea {
+  flex: 1;
+  min-width: 0;
+  height: 12em;
+  border: none;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: pre;
+  overflow: auto;
+}
+
+.hc-script-status {
+  margin: 4px 0 0;
+  font-family: var(--hc-font);
+}
+
+.hc-script-status-error {
+  border: var(--hc-border);
+  padding: 2px 4px;
+  font-weight: bold;
 }
