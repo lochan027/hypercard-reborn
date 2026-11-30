@@ -1,0 +1,359 @@
+{
+  "pbtResults": {
+    "2.2 Write property tests for `ButtonComponent`": {
+      "status": "passed",
+      "lastRunTimestamp": 1795843193137
+    },
+    "3.2 Write property tests for `FieldComponent`": {
+      "status": "passed",
+      "lastRunTimestamp": 1795843227323
+    },
+    "6.2 Write property tests for `CardView`": {
+      "status": "passed",
+      "lastRunTimestamp": 1795844690149
+    }
+  },
+  "executionHistory": {
+    "1. Set up `src/ui/` structure, shared styles, and sample stack": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359694
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839362770
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842470768
+      }
+    ],
+    "2.1 Create `src/ui/ButtonComponent.tsx`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359734
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842472686
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842613290
+      }
+    ],
+    "2.2 Write property tests for `ButtonComponent`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359759
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842617586
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843233909
+      }
+    ],
+    "2.3 Write unit tests for `ButtonComponent`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359778
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842618876
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843235251
+      }
+    ],
+    "3.1 Create `src/ui/FieldComponent.tsx`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359817
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842475536
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842614608
+      }
+    ],
+    "3.2 Write property tests for `FieldComponent`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359842
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842620158
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843238251
+      }
+    ],
+    "3.3 Write unit tests for `FieldComponent`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359866
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842621465
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843239589
+      }
+    ],
+    "4.1 Create `src/ui/MenuBar.tsx`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359887
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842476958
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842615904
+      }
+    ],
+    "4.2 Write property tests for `MenuBar`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359909
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842622793
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843240999
+      }
+    ],
+    "4.3 Write unit tests for `MenuBar`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359942
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795842624153
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843265516
+      }
+    ],
+    "5. Checkpoint — Ensure all leaf component tests pass": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359966
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843267152
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843351158
+      }
+    ],
+    "6.1 Create `src/ui/CardView.tsx`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839359984
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843352553
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843712776
+      }
+    ],
+    "6.2 Write property tests for `CardView`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839360009
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843714490
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795844697585
+      }
+    ],
+    "6.3 Write unit tests for `CardView`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839360031
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843715889
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795844698963
+      }
+    ],
+    "7.1 Create `src/ui/BrowseModeApp.tsx`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839360051
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795844700814
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795845027836
+      }
+    ],
+    "7.2 Write unit tests for `BrowseModeApp`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839360075
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795845029314
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795846311045
+      }
+    ],
+    "8. Update `src/App.tsx` to mount browse mode": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839360098
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795846312892
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795846320828
+      }
+    ],
+    "9. Final checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795839360116
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795846322378
+      },
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795851346389
+      }
+    ],
+    "2. Implement `ButtonComponent`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843235276
+      }
+    ],
+    "3. Implement `FieldComponent`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843239614
+      }
+    ],
+    "4. Implement `MenuBar`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795843265550
+      }
+    ],
+    "6. Implement `CardView`": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795844698987
+      }
+    ],
+    "7. Implement `BrowseModeApp` and wire everything together": [
+      {
+        "executionId": "af3537cc-8443-49e4-a032-19f901fe275e",
+        "chatSessionId": "sess_cda2d198-e0ea-44c2-a519-744204e7a051",
+        "timestamp": 1795846311081
+      }
+    ]
+  }
+}

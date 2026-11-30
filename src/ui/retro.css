@@ -1,0 +1,51 @@
+/* Retro Mac style tokens for HyperCard Reborn */
+:root {
+  --hc-black: #000000;
+  --hc-white: #FFFFFF;
+  --hc-border: 2px solid #000000;
+  --hc-font: 'Chicago', 'Courier New', monospace;
+  --hc-menu-height: 20px;
+}
+
+/* Base reset for buttons in the card canvas */
+.hc-button {
+  font-family: var(--hc-font);
+  font-size: 12px;
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+  border: var(--hc-border);
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  line-height: 1;
+}
+
+.hc-button:hover {
+  background-color: var(--hc-black);
+  color: var(--hc-white);
+}
+
+.hc-button:focus {
+  outline: 2px solid var(--hc-black);
+  outline-offset: 1px;
+}
+
+/* Base reset for textareas (fields) in the card canvas */
+.hc-textarea {
+  font-family: var(--hc-font);
+  font-size: 12px;
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+  border: var(--hc-border);
+  padding: 2px;
+  margin: 0;
+  box-sizing: border-box;
+  resize: none;
+  overflow: auto;
+}
+
+.hc-textarea:focus {
+  outline: 2px solid var(--hc-black);
+  outline-offset: 1px;
+}

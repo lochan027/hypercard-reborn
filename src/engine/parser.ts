@@ -54,6 +54,16 @@ class Parser {
     return err(`Expected ${kind} but got ${token.kind}`, token.line);
   }
 
+  /** Accept NEWLINE or EOF — scripts need not end with a trailing newline. */
+  private expectNewlineOrEof(): Result<Token, EngineError> {
+    const token = this.peek();
+    if (token.kind === 'NEWLINE' || token.kind === 'EOF') {
+      if (token.kind === 'NEWLINE') this.advance();
+      return ok(token);
+    }
+    return err(`Expected NEWLINE but got ${token.kind}`, token.line);
+  }
+
   private skipNewlines(): void {
     while (this.check('NEWLINE')) {
       this.advance();
@@ -83,7 +93,7 @@ class Parser {
     if (!nameToken.ok) return nameToken;
     const name = nameToken.value.value;
 
-    const nl = this.expect('NEWLINE');
+    const nl = this.expectNewlineOrEof();
     if (!nl.ok) return nl;
 
     const body: Stmt[] = [];
@@ -109,7 +119,7 @@ class Parser {
       );
     }
 
-    const endNl = this.expect('NEWLINE');
+    const endNl = this.expectNewlineOrEof();
     if (!endNl.ok) return endNl;
 
     const handler: HandlerDecl = { kind: 'HandlerDecl', name, body, line };
@@ -152,7 +162,7 @@ class Parser {
     const container = this.parseContainer();
     if (!container.ok) return container;
 
-    const nl = this.expect('NEWLINE');
+    const nl = this.expectNewlineOrEof();
     if (!nl.ok) return nl;
 
     return ok<PutStmt>({ kind: 'PutStmt', expr: expr.value, container: container.value, line });
@@ -166,7 +176,7 @@ class Parser {
     const expr = this.parseExpr();
     if (!expr.ok) return expr;
 
-    const nl = this.expect('NEWLINE');
+    const nl = this.expectNewlineOrEof();
     if (!nl.ok) return nl;
 
     return ok<GetStmt>({ kind: 'GetStmt', expr: expr.value, line });
@@ -183,7 +193,7 @@ class Parser {
     const then = this.expect('THEN');
     if (!then.ok) return then;
 
-    const nl = this.expect('NEWLINE');
+    const nl = this.expectNewlineOrEof();
     if (!nl.ok) return nl;
 
     this.skipNewlines();
@@ -199,7 +209,7 @@ class Parser {
     const elseBody: Stmt[] = [];
     if (this.check('ELSE')) {
       this.advance(); // consume ELSE
-      const elseNl = this.expect('NEWLINE');
+      const elseNl = this.expectNewlineOrEof();
       if (!elseNl.ok) return elseNl;
       this.skipNewlines();
 
@@ -217,7 +227,7 @@ class Parser {
     const ifIdent = this.expect('IF');
     if (!ifIdent.ok) return ifIdent;
 
-    const endNl = this.expect('NEWLINE');
+    const endNl = this.expectNewlineOrEof();
     if (!endNl.ok) return endNl;
 
     return ok<IfStmt>({ kind: 'IfStmt', cond: cond.value, then: thenBody, else_: elseBody, line });
@@ -234,7 +244,7 @@ class Parser {
     const times = this.expect('TIMES');
     if (!times.ok) return times;
 
-    const nl = this.expect('NEWLINE');
+    const nl = this.expectNewlineOrEof();
     if (!nl.ok) return nl;
 
     this.skipNewlines();
@@ -253,7 +263,7 @@ class Parser {
     const repeatIdent = this.expect('REPEAT');
     if (!repeatIdent.ok) return repeatIdent;
 
-    const endNl = this.expect('NEWLINE');
+    const endNl = this.expectNewlineOrEof();
     if (!endNl.ok) return endNl;
 
     return ok<RepeatStmt>({ kind: 'RepeatStmt', count: count.value, body, line });
@@ -264,19 +274,29 @@ class Parser {
     if (!goToken.ok) return goToken;
     const line = goToken.value.line;
 
-    const to = this.expect('TO');
-    if (!to.ok) return to;
+    // `to` is optional: "go next card" and "go to next card" are both valid.
+    if (this.check('TO')) {
+      this.advance();
+    }
 
     if (this.check('NEXT')) {
       this.advance();
-      const nl = this.expect('NEWLINE');
+      // optional trailing `card` keyword: "go next card", "go to next card"
+      if (this.check('CARD')) {
+        this.advance();
+      }
+      const nl = this.expectNewlineOrEof();
       if (!nl.ok) return nl;
       return ok<GoToNextStmt>({ kind: 'GoToNextStmt', line });
     }
 
     if (this.check('PREVIOUS')) {
       this.advance();
-      const nl = this.expect('NEWLINE');
+      // optional trailing `card` keyword: "go previous card", "go to previous card"
+      if (this.check('CARD')) {
+        this.advance();
+      }
+      const nl = this.expectNewlineOrEof();
       if (!nl.ok) return nl;
       return ok<GoPrevStmt>({ kind: 'GoPrevStmt', line });
     }
@@ -287,7 +307,7 @@ class Parser {
     const target = this.parseExpr();
     if (!target.ok) return target;
 
-    const nl = this.expect('NEWLINE');
+    const nl = this.expectNewlineOrEof();
     if (!nl.ok) return nl;
 
     return ok<GoToCardStmt>({ kind: 'GoToCardStmt', target: target.value, line });
@@ -301,7 +321,7 @@ class Parser {
     const expr = this.parseExpr();
     if (!expr.ok) return expr;
 
-    const nl = this.expect('NEWLINE');
+    const nl = this.expectNewlineOrEof();
     if (!nl.ok) return nl;
 
     return ok<AnswerStmt>({ kind: 'AnswerStmt', expr: expr.value, line });

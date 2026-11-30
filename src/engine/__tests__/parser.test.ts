@@ -130,11 +130,47 @@ describe('GoToNextStmt', () => {
     const stmt = firstStmt(src) as GoToNextStmt;
     expect(stmt.kind).toBe('GoToNextStmt');
   });
+
+  it('parses go next card (no to, with card)', () => {
+    const src = 'on h\ngo next card\nend h\n';
+    const stmt = firstStmt(src) as GoToNextStmt;
+    expect(stmt.kind).toBe('GoToNextStmt');
+  });
+
+  it('parses go to next card (with to and card)', () => {
+    const src = 'on h\ngo to next card\nend h\n';
+    const stmt = firstStmt(src) as GoToNextStmt;
+    expect(stmt.kind).toBe('GoToNextStmt');
+  });
+
+  it('parses go next (no to, no card)', () => {
+    const src = 'on h\ngo next\nend h\n';
+    const stmt = firstStmt(src) as GoToNextStmt;
+    expect(stmt.kind).toBe('GoToNextStmt');
+  });
 });
 
 describe('GoPrevStmt', () => {
   it('parses go to previous', () => {
     const src = 'on h\ngo to previous\nend h\n';
+    const stmt = firstStmt(src) as GoPrevStmt;
+    expect(stmt.kind).toBe('GoPrevStmt');
+  });
+
+  it('parses go previous card (no to, with card)', () => {
+    const src = 'on h\ngo previous card\nend h\n';
+    const stmt = firstStmt(src) as GoPrevStmt;
+    expect(stmt.kind).toBe('GoPrevStmt');
+  });
+
+  it('parses go to previous card (with to and card)', () => {
+    const src = 'on h\ngo to previous card\nend h\n';
+    const stmt = firstStmt(src) as GoPrevStmt;
+    expect(stmt.kind).toBe('GoPrevStmt');
+  });
+
+  it('parses go previous (no to, no card)', () => {
+    const src = 'on h\ngo previous\nend h\n';
     const stmt = firstStmt(src) as GoPrevStmt;
     expect(stmt.kind).toBe('GoPrevStmt');
   });
@@ -298,5 +334,25 @@ describe('Malformed input', () => {
       }
       expect(threw, `Expected no throw for input: ${JSON.stringify(src)}`).toBe(false);
     }
+  });
+});
+
+// ── Scripts without a trailing newline ───────────────────────────────────────
+
+describe('No trailing newline', () => {
+  it('parses a handler whose last line has no trailing newline', () => {
+    // Simulates a script string stored in a button: no \n after "end mouseUp"
+    const src = 'on mouseUp\ngo next card\nend mouseUp';
+    const result = parseSource(src);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value[0].kind).toBe('HandlerDecl');
+    expect(result.value[0].body[0].kind).toBe('GoToNextStmt');
+  });
+
+  it('parses a one-statement handler with no newlines at all after the body line', () => {
+    const src = 'on h\nanswer "hi"\nend h';
+    const result = parseSource(src);
+    expect(result.ok).toBe(true);
   });
 });
