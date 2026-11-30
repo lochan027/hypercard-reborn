@@ -45,6 +45,7 @@ class Parser {
     return this.peek().kind === kind;
   }
 
+  /** Low-level helper used only where no user-readable context is available. */
   private expect(kind: TokenKind): Result<Token, EngineError> {
     const token = this.peek();
     if (token.kind === kind) {
@@ -61,7 +62,7 @@ class Parser {
       if (token.kind === 'NEWLINE') this.advance();
       return ok(token);
     }
-    return err(`Expected NEWLINE but got ${token.kind}`, token.line);
+    return err(`Expected end of line but found '${token.value}'`, token.line);
   }
 
   private skipNewlines(): void {
@@ -85,13 +86,19 @@ class Parser {
   }
 
   parseHandler(): Result<HandlerDecl, EngineError> {
-    const onToken = this.expect('ON');
-    if (!onToken.ok) return onToken;
-    const line = onToken.value.line;
+    const onToken = this.peek();
+    if (onToken.kind !== 'ON') {
+      return err(`Expected a handler starting with 'on <name>' but found '${onToken.value}'`, onToken.line);
+    }
+    this.advance();
+    const line = onToken.line;
 
-    const nameToken = this.expect('IDENT');
-    if (!nameToken.ok) return nameToken;
-    const name = nameToken.value.value;
+    const nameToken = this.peek();
+    if (nameToken.kind !== 'IDENT') {
+      return err(`Expected a handler name after 'on' but found '${nameToken.value}'`, nameToken.line);
+    }
+    this.advance();
+    const name = nameToken.value;
 
     const nl = this.expectNewlineOrEof();
     if (!nl.ok) return nl;
@@ -106,16 +113,22 @@ class Parser {
       this.skipNewlines();
     }
 
-    const endToken = this.expect('END');
-    if (!endToken.ok) return endToken;
+    const endToken = this.peek();
+    if (endToken.kind !== 'END') {
+      return err(`Missing 'end ${name}' — reached end of script without closing the handler`, endToken.line);
+    }
+    this.advance();
 
-    const endName = this.expect('IDENT');
-    if (!endName.ok) return endName;
+    const endName = this.peek();
+    if (endName.kind !== 'IDENT') {
+      return err(`Expected 'end ${name}' but found 'end ${endName.value}'`, endName.line);
+    }
+    this.advance();
 
-    if (endName.value.value !== name) {
+    if (endName.value !== name) {
       return err(
-        `Expected 'end ${name}' but got 'end ${endName.value.value}'`,
-        endName.value.line,
+        `Expected 'end ${name}' but got 'end ${endName.value}'`,
+        endName.line,
       );
     }
 
@@ -144,7 +157,7 @@ class Parser {
       case 'ANSWER':
         return this.parseAnswer();
       default:
-        return err(`Unexpected token '${token.value}' in statement`, token.line);
+        return err(`I didn't understand '${token.value}'. Expected a statement like 'put', 'get', 'if', 'repeat', 'go', or 'answer'`, token.line);
     }
   }
 
@@ -156,8 +169,11 @@ class Parser {
     const expr = this.parseExpr();
     if (!expr.ok) return expr;
 
-    const into = this.expect('INTO');
-    if (!into.ok) return into;
+    const intoToken = this.peek();
+    if (intoToken.kind !== 'INTO') {
+      return err(`Expected 'into' after the value in a 'put' statement but found '${intoToken.value}'`, intoToken.line);
+    }
+    this.advance();
 
     const container = this.parseContainer();
     if (!container.ok) return container;
@@ -190,8 +206,11 @@ class Parser {
     const cond = this.parseExpr();
     if (!cond.ok) return cond;
 
-    const then = this.expect('THEN');
-    if (!then.ok) return then;
+    const thenToken = this.peek();
+    if (thenToken.kind !== 'THEN') {
+      return err(`Expected 'then' after the condition in an 'if' statement but found '${thenToken.value}'`, thenToken.line);
+    }
+    this.advance();
 
     const nl = this.expectNewlineOrEof();
     if (!nl.ok) return nl;
@@ -221,11 +240,17 @@ class Parser {
       }
     }
 
-    const endToken = this.expect('END');
-    if (!endToken.ok) return endToken;
+    const endIfToken = this.peek();
+    if (endIfToken.kind !== 'END') {
+      return err(`Missing 'end if' — reached end of script without closing the 'if' block`, endIfToken.line);
+    }
+    this.advance();
 
-    const ifIdent = this.expect('IF');
-    if (!ifIdent.ok) return ifIdent;
+    const ifIdent = this.peek();
+    if (ifIdent.kind !== 'IF') {
+      return err(`Expected 'end if' to close the 'if' block but found 'end ${ifIdent.value}'`, ifIdent.line);
+    }
+    this.advance();
 
     const endNl = this.expectNewlineOrEof();
     if (!endNl.ok) return endNl;
@@ -241,8 +266,11 @@ class Parser {
     const count = this.parseExpr();
     if (!count.ok) return count;
 
-    const times = this.expect('TIMES');
-    if (!times.ok) return times;
+    const timesToken = this.peek();
+    if (timesToken.kind !== 'TIMES') {
+      return err(`Expected 'times' after the count in a 'repeat' statement but found '${timesToken.value}'`, timesToken.line);
+    }
+    this.advance();
 
     const nl = this.expectNewlineOrEof();
     if (!nl.ok) return nl;
@@ -257,11 +285,17 @@ class Parser {
       this.skipNewlines();
     }
 
-    const endToken = this.expect('END');
-    if (!endToken.ok) return endToken;
+    const endRepeatToken = this.peek();
+    if (endRepeatToken.kind !== 'END') {
+      return err(`Missing 'end repeat' — reached end of script without closing the 'repeat' block`, endRepeatToken.line);
+    }
+    this.advance();
 
-    const repeatIdent = this.expect('REPEAT');
-    if (!repeatIdent.ok) return repeatIdent;
+    const repeatIdent = this.peek();
+    if (repeatIdent.kind !== 'REPEAT') {
+      return err(`Expected 'end repeat' to close the 'repeat' block but found 'end ${repeatIdent.value}'`, repeatIdent.line);
+    }
+    this.advance();
 
     const endNl = this.expectNewlineOrEof();
     if (!endNl.ok) return endNl;
@@ -301,16 +335,24 @@ class Parser {
       return ok<GoPrevStmt>({ kind: 'GoPrevStmt', line });
     }
 
-    const card = this.expect('CARD');
-    if (!card.ok) return card;
+    if (this.check('CARD')) {
+      this.advance();
 
-    const target = this.parseExpr();
-    if (!target.ok) return target;
+      const target = this.parseExpr();
+      if (!target.ok) return target;
 
-    const nl = this.expectNewlineOrEof();
-    if (!nl.ok) return nl;
+      const nl = this.expectNewlineOrEof();
+      if (!nl.ok) return nl;
 
-    return ok<GoToCardStmt>({ kind: 'GoToCardStmt', target: target.value, line });
+      return ok<GoToCardStmt>({ kind: 'GoToCardStmt', target: target.value, line });
+    }
+
+    // Nothing recognisable after 'go [to]'
+    const bad = this.peek();
+    return err(
+      `I didn't understand '${bad.value}'. After 'go', expect 'to', 'next', 'previous', or 'card'`,
+      bad.line,
+    );
   }
 
   private parseAnswer(): Result<AnswerStmt, EngineError> {
@@ -332,16 +374,22 @@ class Parser {
 
     if (token.kind === 'FIELD') {
       this.advance();
-      const name = this.expect('STRING');
-      if (!name.ok) return name;
-      return ok<FieldRef>({ kind: 'FieldRef', name: name.value.value });
+      const nameToken = this.peek();
+      if (nameToken.kind !== 'STRING') {
+        return err(`Expected a quoted field name after 'field' but found '${nameToken.value}'`, nameToken.line);
+      }
+      this.advance();
+      return ok<FieldRef>({ kind: 'FieldRef', name: nameToken.value });
     }
 
     if (token.kind === 'BUTTON') {
       this.advance();
-      const name = this.expect('STRING');
-      if (!name.ok) return name;
-      return ok<ButtonRef>({ kind: 'ButtonRef', name: name.value.value });
+      const nameToken = this.peek();
+      if (nameToken.kind !== 'STRING') {
+        return err(`Expected a quoted button name after 'button' but found '${nameToken.value}'`, nameToken.line);
+      }
+      this.advance();
+      return ok<ButtonRef>({ kind: 'ButtonRef', name: nameToken.value });
     }
 
     if (token.kind === 'IDENT') {
@@ -349,7 +397,7 @@ class Parser {
       return ok<VarRef>({ kind: 'VarRef', name: token.value });
     }
 
-    return err(`Expected container (field, button, or variable) but got '${token.value}'`, token.line);
+    return err(`Expected a variable name, 'field "…"', or 'button "…"' as the target but found '${token.value}'`, token.line);
   }
 
   // Level 1: comparison operators (=, <, >)
@@ -417,8 +465,11 @@ class Parser {
       this.advance(); // consume (
       const expr = this.parseExpr();
       if (!expr.ok) return expr;
-      const rparen = this.expect('RPAREN');
-      if (!rparen.ok) return rparen;
+      const rparen = this.peek();
+      if (rparen.kind !== 'RPAREN') {
+        return err(`Expected ')' to close the opening '(' but found '${rparen.value}'`, rparen.line);
+      }
+      this.advance();
       return ok(expr.value);
     }
 
@@ -439,19 +490,25 @@ class Parser {
 
     if (token.kind === 'FIELD') {
       this.advance();
-      const name = this.expect('STRING');
-      if (!name.ok) return name;
-      return ok<FieldRef>({ kind: 'FieldRef', name: name.value.value });
+      const nameToken = this.peek();
+      if (nameToken.kind !== 'STRING') {
+        return err(`Expected a quoted field name after 'field' but found '${nameToken.value}'`, nameToken.line);
+      }
+      this.advance();
+      return ok<FieldRef>({ kind: 'FieldRef', name: nameToken.value });
     }
 
     if (token.kind === 'BUTTON') {
       this.advance();
-      const name = this.expect('STRING');
-      if (!name.ok) return name;
-      return ok<ButtonRef>({ kind: 'ButtonRef', name: name.value.value });
+      const nameToken = this.peek();
+      if (nameToken.kind !== 'STRING') {
+        return err(`Expected a quoted button name after 'button' but found '${nameToken.value}'`, nameToken.line);
+      }
+      this.advance();
+      return ok<ButtonRef>({ kind: 'ButtonRef', name: nameToken.value });
     }
 
-    return err(`Unexpected token '${token.value}' in expression`, token.line);
+    return err(`I didn't understand '${token.value}' — expected a number, a string in quotes, a variable name, or 'field'/'button' followed by a name`, token.line);
   }
 }
 
