@@ -83,3 +83,52 @@ export function navigatePrev(stack: Stack): Result<Stack, EngineError> {
     (stack.currentCardIndex - 1 + stack.cards.length) % stack.cards.length;
   return ok({ ...stack, currentCardIndex: prev });
 }
+
+export function setObjectHidden(
+  stack: Stack,
+  cardId: string,
+  kind: 'button' | 'field',
+  objectId: string,
+  hidden: boolean,
+): Result<Stack, EngineError> {
+  const cardIndex = stack.cards.findIndex((c: Card) => c.id === cardId);
+  if (cardIndex === -1) {
+    return err(`Card not found: ${cardId}`);
+  }
+  const card = stack.cards[cardIndex];
+
+  const apply = <T extends { id: string; hidden?: true }>(
+    list: T[],
+  ): T[] | undefined => {
+    const i = list.findIndex((o) => o.id === objectId);
+    if (i === -1) return undefined;
+    let updated: T;
+    if (hidden) {
+      updated = { ...list[i], hidden: true };
+    } else {
+      updated = { ...list[i] };
+      delete updated.hidden;
+    }
+    return [...list.slice(0, i), updated, ...list.slice(i + 1)];
+  };
+
+  let updatedCard: Card;
+  if (kind === 'button') {
+    const buttons = apply(card.buttons);
+    if (!buttons) return err(`Button not found: ${objectId}`);
+    updatedCard = { ...card, buttons };
+  } else {
+    const fields = apply(card.fields);
+    if (!fields) return err(`Field not found: ${objectId}`);
+    updatedCard = { ...card, fields };
+  }
+
+  return ok({
+    ...stack,
+    cards: [
+      ...stack.cards.slice(0, cardIndex),
+      updatedCard,
+      ...stack.cards.slice(cardIndex + 1),
+    ],
+  });
+}

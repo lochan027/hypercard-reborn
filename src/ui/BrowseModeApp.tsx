@@ -11,6 +11,7 @@ import {
   interpretAsync,
   renameObject,
   setFieldTextValue,
+  setObjectHidden,
   setObjectScript,
   setButtonPersona,
   addButton,
@@ -49,7 +50,14 @@ const toolbarButtonStyle: CSSProperties = { padding: '2px 8px' };
 
 type RecordedOp =
   | { kind: 'setField'; cardId: string; fieldId: string; value: string }
-  | { kind: 'goTo'; cardId: string };
+  | { kind: 'goTo'; cardId: string }
+  | {
+      kind: 'setHidden';
+      cardId: string;
+      objectKind: 'button' | 'field';
+      objectId: string;
+      hidden: boolean;
+    };
 
 export interface BrowseModeAppProps {
   /** Optional agent hook; tests can inject one. Defaults to createAgentHook(). */
@@ -530,6 +538,19 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
         const r = navigatePrev(working);
         if (r.ok) recordGoTo(r.value.currentCardIndex);
       },
+      setVisible(kind, name, visible) {
+        const c = workingCard();
+        if (!c) return;
+        const obj = (kind === 'button' ? c.buttons : c.fields).find((o) => o.name === name);
+        if (!obj) return; // Missing object: silent no-op (REQ 4.4).
+        const r = setObjectHidden(working, c.id, kind, obj.id, !visible);
+        if (!r.ok) return;
+        working = r.value;
+        ops.push({ kind: 'setHidden', cardId: c.id, objectKind: kind, objectId: obj.id, hidden: !visible });
+      },
+      getCardCount() {
+        return working.cards.length;
+      },
       showDialog(message) {
         // Surface answer() calls as script errors for now (they use the same error UI)
         if (isMountedRef.current) setScriptError(message);
@@ -541,6 +562,9 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
       for (const op of ops) {
         if (op.kind === 'setField') {
           const r = setFieldText(next, op.cardId, op.fieldId, op.value);
+          if (r.ok) next = r.value;
+        } else if (op.kind === 'setHidden') {
+          const r = setObjectHidden(next, op.cardId, op.objectKind, op.objectId, op.hidden);
           if (r.ok) next = r.value;
         } else {
           const idx = next.cards.findIndex((c) => c.id === op.cardId);

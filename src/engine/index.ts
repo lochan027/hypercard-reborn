@@ -37,6 +37,10 @@ export type {
   GoPrevStmt,
   AnswerStmt,
   AskStmt,
+  WaitStmt,
+  VisibilityStmt,
+  RandomExpr,
+  CardCountExpr,
 } from './ast';
 
 // Stack model types
@@ -65,6 +69,7 @@ export { dispatchMessage } from './message';
 export {
   getFieldText,
   setFieldText,
+  setObjectHidden,
   currentCard,
   navigateTo,
   navigateNext,

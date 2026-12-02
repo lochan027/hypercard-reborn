@@ -9,6 +9,8 @@ import type {
   GoToCardStmt,
   AnswerStmt,
   AskStmt,
+  VisibilityStmt,
+  WaitStmt,
   Container,
 } from './ast';
 import type { Result, EngineError } from './result';
@@ -25,6 +27,10 @@ export interface Environment {
   goToNext(): void;
   goToPrev(): void;
   showDialog(message: string): void;
+  setVisible?(kind: 'button' | 'field', name: string, visible: boolean): void;
+  getCardCount?(): number;
+  /** Returns an integer 1..max. The interpreter clamps whatever it returns. */
+  random?(max: number): number;
 }
 
 // ── Interpreter result ────────────────────────────────────────────────────────
@@ -44,9 +50,40 @@ export function checkLimit(steps: number, stepLimit: number, line: number | null
   return null;
 }
 
+function describeHookError(e: unknown, fallback: string): string {
+  if (e instanceof Error && e.message) return e.message;
+  if (typeof e === 'string' && e !== '') return e;
+  return fallback;
+}
+
+/** Expression errors carry `line: null`; attach the statement's line in that case. */
+function withLine(error: EngineError, line: number): EngineError {
+  return error.line === null ? { ...error, line } : error;
+}
+
+function visibilityStep(
+  env: Pick<Environment, 'setVisible'>,
+  s: VisibilityStmt,
+): InterpreterResult {
+  if (!env.setVisible) {
+    return { kind: 'error', error: { message: 'Showing and hiding is unavailable', line: s.line } };
+  }
+  try {
+    env.setVisible(s.target.kind === 'ButtonRef' ? 'button' : 'field', s.target.name, s.visible);
+  } catch (e) {
+    return { kind: 'error', error: { message: describeHookError(e, 'Show/hide failed'), line: s.line } };
+  }
+  return { kind: 'ok' };
+}
+
+const defaultSleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    globalThis.setTimeout(resolve, ms);
+  });
+
 export function evalExpr(
 expr: Expr,
-env: Pick<Environment, 'getField' | 'getButton'>,
+env: Pick<Environment, 'getField' | 'getButton' | 'getCardCount' | 'random'>,
 locals: Map<string, string>,
 ): Result<string, EngineError> {
   switch (expr.kind) {
@@ -64,6 +101,36 @@ locals: Map<string, string>,
 
     case 'ButtonRef':
       return ok(env.getButton(expr.name));
+
+    case 'RandomExpr': {
+      const maxResult = evalExpr(expr.max, env, locals);
+      if (!maxResult.ok) return maxResult;
+      const n = Math.floor(parseFloat(maxResult.value));
+      if (!Number.isFinite(n) || n < 1) {
+        return err('random needs a whole number of 1 or more', null);
+      }
+      let raw: unknown;
+      try {
+        raw = env.random ? env.random(n) : Math.floor(Math.random() * n) + 1;
+      } catch (e) {
+        return err(describeHookError(e, 'random failed'), null);
+      }
+      let result = typeof raw === 'number' && Number.isFinite(raw) ? Math.floor(raw) : 1;
+      result = Math.min(n, Math.max(1, result));
+      return ok(String(result));
+    }
+
+    case 'CardCountExpr': {
+      if (!env.getCardCount) return err('The number of cards is unavailable', null);
+      let raw: unknown;
+      try {
+        raw = env.getCardCount();
+      } catch (e) {
+        return err(describeHookError(e, 'Card count failed'), null);
+      }
+      const count = typeof raw === 'number' && Number.isFinite(raw) ? Math.max(0, Math.floor(raw)) : 0;
+      return ok(String(count));
+    }
 
     case 'BinOp': {
       const leftResult = evalExpr(expr.left, env, locals);
@@ -170,7 +237,7 @@ class Interpreter {
       case 'PutStmt': {
         const s = stmt as PutStmt;
         const valResult = this.evalExpr(s.expr);
-        if (!valResult.ok) return { kind: 'error', error: valResult.error };
+        if (!valResult.ok) return { kind: 'error', error: withLine(valResult.error, s.line) };
         const val = valResult.value;
 
         setContainer(s.container, val, this.env, this.locals);
@@ -180,7 +247,7 @@ class Interpreter {
       case 'GetStmt': {
         const s = stmt as GetStmt;
         const valResult = this.evalExpr(s.expr);
-        if (!valResult.ok) return { kind: 'error', error: valResult.error };
+        if (!valResult.ok) return { kind: 'error', error: withLine(valResult.error, s.line) };
         this.it = valResult.value;
         this.locals.set('it', this.it);
         return { kind: 'ok' };
@@ -189,7 +256,7 @@ class Interpreter {
       case 'IfStmt': {
         const s = stmt as IfStmt;
         const condResult = this.evalExpr(s.cond);
-        if (!condResult.ok) return { kind: 'error', error: condResult.error };
+        if (!condResult.ok) return { kind: 'error', error: withLine(condResult.error, s.line) };
 
         const branch = condResult.value === 'true' ? s.then : s.else_;
         for (const bodyStmt of branch) {
@@ -202,7 +269,7 @@ class Interpreter {
       case 'RepeatStmt': {
         const s = stmt as RepeatStmt;
         const countResult = this.evalExpr(s.count);
-        if (!countResult.ok) return { kind: 'error', error: countResult.error };
+        if (!countResult.ok) return { kind: 'error', error: withLine(countResult.error, s.line) };
 
         const count = Math.floor(parseFloat(countResult.value));
         if (isNaN(count)) return { kind: 'error', error: { message: 'Repeat count is not a number', line: s.line } };
@@ -222,7 +289,7 @@ class Interpreter {
       case 'GoToCardStmt': {
         const s = stmt as GoToCardStmt;
         const targetResult = this.evalExpr(s.target);
-        if (!targetResult.ok) return { kind: 'error', error: targetResult.error };
+        if (!targetResult.ok) return { kind: 'error', error: withLine(targetResult.error, s.line) };
 
         const raw = targetResult.value;
         const asNum = parseFloat(raw);
@@ -243,7 +310,7 @@ class Interpreter {
       case 'AnswerStmt': {
         const s = stmt as AnswerStmt;
         const valResult = this.evalExpr(s.expr);
-        if (!valResult.ok) return { kind: 'error', error: valResult.error };
+        if (!valResult.ok) return { kind: 'error', error: withLine(valResult.error, s.line) };
         this.env.showDialog(valResult.value);
         return { kind: 'ok' };
       }
@@ -254,6 +321,16 @@ class Interpreter {
           error: { message: 'ask agent requires the async interpreter', line: stmt.line },
         };
       }
+
+      case 'WaitStmt': {
+        return {
+          kind: 'error',
+          error: { message: 'wait requires the async interpreter', line: stmt.line },
+        };
+      }
+
+      case 'VisibilityStmt':
+        return visibilityStep(this.env, stmt as VisibilityStmt);
     }
   }
 
@@ -289,6 +366,8 @@ export type AgentHook = (prompt: string, persona: string) => Promise<AgentHookRe
 
 export interface AsyncEnvironment extends Environment {
   askAgent?: AgentHook;
+  /** Pauses for `ms` milliseconds. Defaults to a `setTimeout` timer. */
+  sleep?(ms: number): Promise<void>;
   /** Persona of the Button whose handler is running; '' if none. */
   persona: string;
 }
@@ -332,7 +411,7 @@ class AsyncInterpreter {
       case 'PutStmt': {
         const s = stmt as PutStmt;
         const valResult = this.evalExpr(s.expr);
-        if (!valResult.ok) return { kind: 'error', error: valResult.error };
+        if (!valResult.ok) return { kind: 'error', error: withLine(valResult.error, s.line) };
         setContainer(s.container, valResult.value, this.env, this.locals);
         return { kind: 'ok' };
       }
@@ -340,7 +419,7 @@ class AsyncInterpreter {
       case 'GetStmt': {
         const s = stmt as GetStmt;
         const valResult = this.evalExpr(s.expr);
-        if (!valResult.ok) return { kind: 'error', error: valResult.error };
+        if (!valResult.ok) return { kind: 'error', error: withLine(valResult.error, s.line) };
         this.it = valResult.value;
         this.locals.set('it', this.it);
         return { kind: 'ok' };
@@ -349,7 +428,7 @@ class AsyncInterpreter {
       case 'IfStmt': {
         const s = stmt as IfStmt;
         const condResult = this.evalExpr(s.cond);
-        if (!condResult.ok) return { kind: 'error', error: condResult.error };
+        if (!condResult.ok) return { kind: 'error', error: withLine(condResult.error, s.line) };
 
         const branch = condResult.value === 'true' ? s.then : s.else_;
         for (const bodyStmt of branch) {
@@ -362,7 +441,7 @@ class AsyncInterpreter {
       case 'RepeatStmt': {
         const s = stmt as RepeatStmt;
         const countResult = this.evalExpr(s.count);
-        if (!countResult.ok) return { kind: 'error', error: countResult.error };
+        if (!countResult.ok) return { kind: 'error', error: withLine(countResult.error, s.line) };
 
         const count = Math.floor(parseFloat(countResult.value));
         if (isNaN(count)) return { kind: 'error', error: { message: 'Repeat count is not a number', line: s.line } };
@@ -382,7 +461,7 @@ class AsyncInterpreter {
       case 'GoToCardStmt': {
         const s = stmt as GoToCardStmt;
         const targetResult = this.evalExpr(s.target);
-        if (!targetResult.ok) return { kind: 'error', error: targetResult.error };
+        if (!targetResult.ok) return { kind: 'error', error: withLine(targetResult.error, s.line) };
 
         const raw = targetResult.value;
         const asNum = parseFloat(raw);
@@ -401,7 +480,7 @@ class AsyncInterpreter {
       case 'AnswerStmt': {
         const s = stmt as AnswerStmt;
         const valResult = this.evalExpr(s.expr);
-        if (!valResult.ok) return { kind: 'error', error: valResult.error };
+        if (!valResult.ok) return { kind: 'error', error: withLine(valResult.error, s.line) };
         this.env.showDialog(valResult.value);
         return { kind: 'ok' };
       }
@@ -409,7 +488,7 @@ class AsyncInterpreter {
       case 'AskStmt': {
         const s = stmt as AskStmt;
         const promptResult = this.evalExpr(s.expr);
-        if (!promptResult.ok) return { kind: 'error', error: promptResult.error };
+        if (!promptResult.ok) return { kind: 'error', error: withLine(promptResult.error, s.line) };
         const prompt = promptResult.value.trim();
 
         if (prompt === '') {
@@ -433,6 +512,26 @@ class AsyncInterpreter {
         setContainer(s.container, result.text, this.env, this.locals);
         return { kind: 'ok' };
       }
+
+      case 'WaitStmt': {
+        const s = stmt as WaitStmt;
+        const secResult = this.evalExpr(s.seconds);
+        if (!secResult.ok) return { kind: 'error', error: withLine(secResult.error, s.line) };
+        const n = parseFloat(secResult.value);
+        if (isNaN(n)) {
+          return { kind: 'error', error: { message: 'wait needs a number of seconds', line: s.line } };
+        }
+        const seconds = Math.min(10, Math.max(0, n));
+        try {
+          await (this.env.sleep ?? defaultSleep)(seconds * 1000);
+        } catch (e) {
+          return { kind: 'error', error: { message: describeHookError(e, 'wait failed'), line: s.line } };
+        }
+        return { kind: 'ok' };
+      }
+
+      case 'VisibilityStmt':
+        return visibilityStep(this.env, stmt as VisibilityStmt);
     }
   }
 

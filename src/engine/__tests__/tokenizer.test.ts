@@ -68,7 +68,7 @@ describe('IDENT', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Keywords (all 17 keyword kinds)
+// Keywords (all 21 keyword kinds)
 // ---------------------------------------------------------------------------
 const KEYWORD_CASES: Array<[string, TokenKind]> = [
   ['on',       'ON'],
@@ -89,6 +89,9 @@ const KEYWORD_CASES: Array<[string, TokenKind]> = [
   ['answer',   'ANSWER'],
   ['field',    'FIELD'],
   ['button',   'BUTTON'],
+  ['wait',     'WAIT'],
+  ['show',     'SHOW'],
+  ['hide',     'HIDE'],
 ];
 
 describe('keywords', () => {
@@ -104,6 +107,19 @@ describe('keywords', () => {
       expect(tok.kind).toBe(kind);
     });
   }
+});
+
+describe('words that stay identifiers', () => {
+  for (const word of ['random', 'the', 'number', 'of', 'cards', 'second', 'seconds']) {
+    it(`tokenizes "${word}" as IDENT`, () => {
+      expect(tokens(word)[0].kind).toBe('IDENT');
+    });
+  }
+  it('is case-insensitive for the new keywords', () => {
+    expect(tokens('Wait')[0].kind).toBe('WAIT');
+    expect(tokens('SHOW')[0].kind).toBe('SHOW');
+    expect(tokens('hIdE')[0].kind).toBe('HIDE');
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -197,7 +213,7 @@ describe('unrecognised character', () => {
   it('error message contains the offending character', () => {
     const result = tokenize('#');
     if (result.ok) throw new Error('expected failure');
-    expect(result.error.message).toContain('#');
+    expect(result.error.message).toBe("I didn't understand the character '#'.");
   });
 });
 

@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { printExpr, printStmt, printProgram } from '../printer';
+import { tokenize } from '../tokenizer';
+import { parse } from '../parser';
 import type {
   HandlerDecl,
   PutStmt,
@@ -177,12 +179,12 @@ describe('printStmt', () => {
 
   it('GoToNextStmt', () => {
     const node: GoToNextStmt = { kind: 'GoToNextStmt', line: 0 };
-    expect(printStmt(node, 0)).toBe('go to next');
+    expect(printStmt(node, 0)).toBe('go to next card');
   });
 
   it('GoPrevStmt', () => {
     const node: GoPrevStmt = { kind: 'GoPrevStmt', line: 0 };
-    expect(printStmt(node, 0)).toBe('go to previous');
+    expect(printStmt(node, 0)).toBe('go to previous card');
   });
 
   it('AnswerStmt', () => {
@@ -322,6 +324,58 @@ describe('printStmt does not throw', () => {
   for (const stmt of allStmts) {
     it(`does not throw for ${stmt.kind}`, () => {
       expect(() => printStmt(stmt, 0)).not.toThrow();
+    });
+  }
+});
+
+// ── New nodes (language additions) ────────────────────────────────────────────
+
+function roundTrip(stmt: Stmt): string {
+  const src = printProgram([{ kind: 'HandlerDecl', name: 'h', body: [stmt], line: 0 }]);
+  const toks = tokenize(src);
+  if (!toks.ok) throw new Error('tokenize failed: ' + src);
+  const prog = parse(toks.value);
+  if (!prog.ok) throw new Error('parse failed: ' + src);
+  return printProgram(prog.value);
+}
+
+describe('language additions printing', () => {
+  const tricky = 'He said "hi" \\ bye';
+  const cases: Array<[string, Stmt, string]> = [
+    ['WaitStmt', { kind: 'WaitStmt', seconds: num(2), line: 0 }, 'wait 2 seconds'],
+    ['show button', { kind: 'VisibilityStmt', visible: true, target: buttonRef('Go'), line: 0 }, 'show button "Go"'],
+    ['hide field', { kind: 'VisibilityStmt', visible: false, target: fieldRef('Name'), line: 0 }, 'hide field "Name"'],
+    [
+      'button name with quotes/backslashes',
+      { kind: 'VisibilityStmt', visible: true, target: buttonRef(tricky), line: 0 },
+      'show button "He said \\"hi\\" \\\\ bye"',
+    ],
+    [
+      'field name with quotes/backslashes',
+      { kind: 'VisibilityStmt', visible: false, target: fieldRef(tricky), line: 0 },
+      'hide field "He said \\"hi\\" \\\\ bye"',
+    ],
+    [
+      'RandomExpr',
+      { kind: 'PutStmt', expr: { kind: 'RandomExpr', max: num(6) }, container: varRef('x'), line: 0 },
+      'put random(6) into x',
+    ],
+    [
+      'CardCountExpr',
+      { kind: 'PutStmt', expr: { kind: 'CardCountExpr' }, container: varRef('n'), line: 0 },
+      'put the number of cards into n',
+    ],
+    ['GoToNextStmt', { kind: 'GoToNextStmt', line: 0 }, 'go to next card'],
+    ['GoPrevStmt', { kind: 'GoPrevStmt', line: 0 }, 'go to previous card'],
+  ];
+
+  for (const [name, stmt, expected] of cases) {
+    it(`${name}: prints canonical form`, () => {
+      expect(printStmt(stmt, 0)).toBe(expected);
+    });
+    it(`${name}: print -> parse -> print is stable`, () => {
+      const printed = printProgram([{ kind: 'HandlerDecl', name: 'h', body: [stmt], line: 0 }]);
+      expect(roundTrip(stmt)).toBe(printed);
     });
   }
 });

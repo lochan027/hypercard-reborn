@@ -25,6 +25,9 @@ export type TokenKind =
   | 'AGENT'
   | 'FIELD'
   | 'BUTTON'
+  | 'WAIT'
+  | 'SHOW'
+  | 'HIDE'
   | 'PLUS'
   | 'MINUS'
   | 'STAR'
@@ -65,6 +68,9 @@ const KEYWORDS: Record<string, TokenKind> = {
   agent: 'AGENT',
   field: 'FIELD',
   button: 'BUTTON',
+  wait: 'WAIT',
+  show: 'SHOW',
+  hide: 'HIDE',
 };
 
 export function tokenize(source: string): Result<Token[], EngineError> {
@@ -208,7 +214,7 @@ export function tokenize(source: string): Result<Token[], EngineError> {
     }
 
     // Unrecognised character
-    return err(`Unexpected character '${ch}'`, line);
+    return err(`I didn't understand the character '${ch}'.`, line);
   }
 
   tokens.push({ kind: 'EOF', value: '', line });

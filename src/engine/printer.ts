@@ -6,18 +6,26 @@ import type {
 
 // ── Expression printer ────────────────────────────────────────────────────────
 
+function escapeStr(value: string): string {
+  return value.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+}
+
 export function printExpr(expr: Expr): string {
   switch (expr.kind) {
     case 'NumberLit':
       return String(expr.value);
     case 'StringLit':
-      return '"' + expr.value.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+      return '"' + escapeStr(expr.value) + '"';
     case 'VarRef':
       return expr.name;
     case 'FieldRef':
-      return `field "${expr.name}"`;
+      return `field "${escapeStr(expr.name)}"`;
     case 'ButtonRef':
-      return `button "${expr.name}"`;
+      return `button "${escapeStr(expr.name)}"`;
+    case 'RandomExpr':
+      return `random(${printExpr(expr.max)})`;
+    case 'CardCountExpr':
+      return 'the number of cards';
     case 'BinOp':
       return `(${printExpr(expr.left)} ${expr.op} ${printExpr(expr.right)})`;
   }
@@ -52,11 +60,15 @@ export function printStmt(stmt: Stmt, depth: number): string {
     case 'GoToCardStmt':
       return `${pad}go to card ${printExpr(stmt.target)}`;
     case 'GoToNextStmt':
-      return `${pad}go to next`;
+      return `${pad}go to next card`;
     case 'GoPrevStmt':
-      return `${pad}go to previous`;
+      return `${pad}go to previous card`;
     case 'AnswerStmt':
       return `${pad}answer ${printExpr(stmt.expr)}`;
+    case 'WaitStmt':
+      return `${pad}wait ${printExpr(stmt.seconds)} seconds`;
+    case 'VisibilityStmt':
+      return `${pad}${stmt.visible ? 'show' : 'hide'} ${printExpr(stmt.target)}`;
     case 'AskStmt':
       return `${pad}ask agent ${printExpr(stmt.expr)} into ${printExpr(stmt.container)}`;
   }

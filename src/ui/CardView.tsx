@@ -107,10 +107,11 @@ function CardView({
           }
         }}
       >
-        {card.buttons.map((button) => (
+        {card.buttons.filter((b) => mode === 'author' || !b.hidden).map((button) => (
           <ButtonComponent
             key={button.id}
             button={button}
+            hidden={mode === 'author' && button.hidden === true}
             cardId={card.id}
             onClick={onButtonClick}
             mode={mode}
@@ -123,10 +124,11 @@ function CardView({
             onObjectArrowMove={onObjectArrowMove}
           />
         ))}
-        {card.fields.map((field) => (
+        {card.fields.filter((f) => mode === 'author' || !f.hidden).map((field) => (
           <FieldComponent
             key={field.id}
             field={field}
+            hidden={mode === 'author' && field.hidden === true}
             cardId={card.id}
             stack={stack}
             onChange={onFieldChange}

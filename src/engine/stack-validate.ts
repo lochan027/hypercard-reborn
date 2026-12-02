@@ -143,6 +143,10 @@ export function validateButton(value: unknown): Result<Button, EngineError> {
     }
   }
 
+  if (value.hidden !== undefined && typeof value.hidden !== 'boolean') {
+    return err(`Button '${value.name}' hidden must be a boolean if present`);
+  }
+
   return ok({
     id: value.id,
     name: value.name,
@@ -150,6 +154,7 @@ export function validateButton(value: unknown): Result<Button, EngineError> {
     script: typeof value.script === 'string' ? value.script : undefined,
     style: value.style as ButtonStyle,
     ...(typeof value.persona === 'string' ? { persona: value.persona } : {}),
+    ...(value.hidden === true ? { hidden: true as const } : {}),
   });
 }
 
@@ -176,12 +181,17 @@ export function validateField(value: unknown): Result<Field, EngineError> {
     return err('Field.script must be a string if present');
   }
 
+  if (value.hidden !== undefined && typeof value.hidden !== 'boolean') {
+    return err(`Field '${value.name}' hidden must be a boolean if present`);
+  }
+
   return ok({
     id: value.id,
     name: value.name,
     rect: rectResult.value,
     text: value.text,
     script: typeof value.script === 'string' ? value.script : undefined,
+    ...(value.hidden === true ? { hidden: true as const } : {}),
   });
 }
 

@@ -62,8 +62,20 @@ const requiredPaths: (string | number)[][] = [
 
 const wrongValueArb = fc.constantFrom<unknown>(null, 42, true, {}, 3.5, -1);
 
+/**
+ * Values that are invalid for a rect dimension. 42 is deliberately absent:
+ * it is a valid width (validateRect accepts any finite integer >= 0).
+ */
+const wrongRectDimensionArb = fc.constantFrom<unknown>(null, true, {}, 3.5, -1);
+
+const isRectDimensionPath = (path: (string | number)[]): boolean => path[path.length - 2] === 'rect';
+
+const wrongValueForPath = (path: (string | number)[]): fc.Arbitrary<unknown> =>
+  isRectDimensionPath(path) ? wrongRectDimensionArb : wrongValueArb;
+
 const mutatedStackArb: fc.Arbitrary<string> = fc
-  .tuple(fc.constantFrom(...requiredPaths), fc.boolean(), wrongValueArb)
+  .constantFrom(...requiredPaths)
+  .chain((path) => fc.tuple(fc.constant(path), fc.boolean(), wrongValueForPath(path)))
   .map(([path, remove, wrong]) => {
     const copy = JSON.parse(JSON.stringify(validStack)) as Record<string, unknown>;
     let node: any = copy;
@@ -131,6 +143,13 @@ describe('stack-storage — Property 2: Bad storage never crashes and falls back
       }),
       { numRuns: 100 },
     );
+  });
+
+  it('control: a valid but different rect width (42) still loads', () => {
+    const copy = JSON.parse(JSON.stringify(validStack)) as Stack;
+    copy.cards[0].buttons[0].rect.w = 42;
+    const storage = memoryStorage(JSON.stringify(copy));
+    expect(loadFromStorage(storage)).toEqual(copy);
   });
 
   it('control: the unmutated stack loads successfully', () => {

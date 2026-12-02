@@ -27,6 +27,7 @@ export interface Button {
   script?: string;
   style: ButtonStyle;
   persona?: string;
+  hidden?: true;
 }
 
 export interface Field {
@@ -35,6 +36,7 @@ export interface Field {
   rect: Rect;
   text: string;
   script?: string;
+  hidden?: true;
 }
 
 export interface Card {

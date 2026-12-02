@@ -35,7 +35,24 @@ export interface BinOp {
   right: Expr;
 }
 
-export type Expr = NumberLit | StringLit | VarRef | FieldRef | ButtonRef | BinOp;
+export interface RandomExpr {
+  kind: 'RandomExpr';
+  max: Expr;
+}
+
+export interface CardCountExpr {
+  kind: 'CardCountExpr';
+}
+
+export type Expr =
+  | NumberLit
+  | StringLit
+  | VarRef
+  | FieldRef
+  | ButtonRef
+  | BinOp
+  | RandomExpr
+  | CardCountExpr;
 
 // ── Container (write targets) ─────────────────────────────────────────────────
 
@@ -107,6 +124,20 @@ export interface AskStmt {
   line: number;
 }
 
+export interface WaitStmt {
+  kind: 'WaitStmt';
+  seconds: Expr;
+  line: number;
+}
+
+export interface VisibilityStmt {
+  kind: 'VisibilityStmt';
+  /** true = show, false = hide */
+  visible: boolean;
+  target: ButtonRef | FieldRef;
+  line: number;
+}
+
 export type Stmt =
   | HandlerDecl
   | PutStmt
@@ -117,4 +148,6 @@ export type Stmt =
   | GoToNextStmt
   | GoPrevStmt
   | AnswerStmt
-  | AskStmt;
+  | AskStmt
+  | WaitStmt
+  | VisibilityStmt;

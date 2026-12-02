@@ -14,12 +14,14 @@ interface FieldComponentProps {
   selected?: boolean;
   onSelect?: (id: string) => void;
   scale?: number;
+  /** Author mode only: marks the object as hidden in the stack. */
+  hidden?: boolean;
 }
 
 type Props = FieldComponentProps & ObjectDragHandlers;
 
 function FieldComponent({
-  field, cardId, stack, onChange, mode = 'browse', selected = false, onSelect, scale = 1,
+  field, cardId, stack, onChange, mode = 'browse', selected = false, onSelect, scale = 1, hidden = false,
   onObjectDrag, onObjectDragEnd, onObjectArrowMove,
 }: Props): React.JSX.Element {
   const dragProps = useObjectDrag<HTMLTextAreaElement>({
@@ -55,9 +57,11 @@ function FieldComponent({
 
   const { x, y, w, h } = field.rect;
 
-  return (
+  const markHidden = hidden && author;
+
+  const textareaEl = (
     <textarea
-      className="hc-textarea"
+      className={markHidden ? 'hc-textarea hc-hidden-object' : 'hc-textarea'}
       style={{
         position: 'absolute',
         left: x,
@@ -69,7 +73,7 @@ function FieldComponent({
       }}
       value={value}
       readOnly={author}
-      aria-label={field.name}
+      aria-label={markHidden ? `${field.name}, hidden` : field.name}
       onChange={handleChange}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
@@ -78,6 +82,17 @@ function FieldComponent({
       onPointerUp={dragProps.onPointerUp}
       onPointerCancel={dragProps.onPointerCancel}
     />
+  );
+
+  if (!markHidden) return textareaEl;
+
+  return (
+    <>
+      {textareaEl}
+      <span aria-hidden="true" className="hc-hidden-tag" style={{ position: 'absolute', left: x, top: y }}>
+        hidden
+      </span>
+    </>
   );
 }
 

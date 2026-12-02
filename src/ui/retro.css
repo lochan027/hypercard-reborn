@@ -207,3 +207,21 @@
   padding: 0 2px;
   pointer-events: none;
 }
+
+/* Hidden object, shown in author mode only: dashed 2px border plus a tag. Black and white only. */
+.hc-button.hc-hidden-object,
+.hc-textarea.hc-hidden-object {
+  border: 2px dashed var(--hc-black);
+}
+
+.hc-hidden-tag {
+  font-family: var(--hc-font);
+  font-size: 9px;
+  line-height: 1;
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+  border: var(--hc-border);
+  padding: 0 2px;
+  pointer-events: none;
+  z-index: 1;
+}

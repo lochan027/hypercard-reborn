@@ -12,6 +12,8 @@ interface ButtonComponentProps {
   onSelect?: (id: string) => void;
   scale?: number;
   pending?: boolean;
+  /** Author mode only: marks the object as hidden in the stack. */
+  hidden?: boolean;
 }
 
 type Props = ButtonComponentProps & ObjectDragHandlers;
@@ -24,7 +26,7 @@ export const SELECTED_STYLE = {
 } as const;
 
 function ButtonComponent({
-  button, cardId, onClick, mode = 'browse', selected = false, onSelect, scale = 1, pending = false,
+  button, cardId, onClick, mode = 'browse', selected = false, onSelect, scale = 1, pending = false, hidden = false,
   onObjectDrag, onObjectDragEnd, onObjectArrowMove,
 }: Props): React.JSX.Element {
   const { x, y, w, h } = button.rect;
@@ -61,11 +63,16 @@ function ButtonComponent({
     }
   }
 
+  const markHidden = hidden && mode === 'author';
   const showPending = pending && mode !== 'author';
 
   const buttonEl = (
     <button
-      className={showPending ? 'hc-button hc-button--pending' : 'hc-button'}
+      className={[
+        'hc-button',
+        showPending ? 'hc-button--pending' : '',
+        markHidden ? 'hc-hidden-object' : '',
+      ].filter(Boolean).join(' ')}
       style={{
         position: 'absolute',
         left: x,
@@ -75,6 +82,7 @@ function ButtonComponent({
         ...(selected ? SELECTED_STYLE : {}),
         ...(mode === 'author' ? { touchAction: 'none' } : {}),
       }}
+      aria-label={markHidden ? `${button.name}, hidden` : undefined}
       aria-pressed={mode === 'author' ? selected : undefined}
       aria-disabled={showPending ? true : undefined}
       aria-busy={showPending ? true : undefined}
@@ -89,11 +97,20 @@ function ButtonComponent({
     </button>
   );
 
-  if (!showPending) return buttonEl;
+  const tagEl = markHidden ? (
+    <span aria-hidden="true" className="hc-hidden-tag" style={{ position: 'absolute', left: x, top: y }}>
+      hidden
+    </span>
+  ) : null;
+
+  if (!showPending) {
+    return tagEl ? <>{buttonEl}{tagEl}</> : buttonEl;
+  }
 
   return (
     <>
       {buttonEl}
+      {tagEl}
       <span
         role="status"
         className="hc-button-status"
