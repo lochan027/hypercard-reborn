@@ -91,3 +91,6 @@ export {
 
 // Validator
 export { validateStack } from './stack-validate';
+
+// Blank stack factory
+export { createBlankStack } from './stack-new';

@@ -156,6 +156,49 @@ describe('MenuBar — mode toggle (author-mode Requirements 1.1, 1.2)', () => {
   });
 });
 
+describe('MenuBar — stack library actions (stack-library Requirements 1.1, 2.1, 6.1, 6.2)', () => {
+  const props = { ...DEFAULT_PROPS, onPrev: vi.fn(), onNext: vi.fn() };
+  const byText = (c: HTMLElement, text: string) =>
+    Array.from(c.querySelectorAll<HTMLButtonElement>('button')).find((b) => b.textContent === text);
+
+  it('renders no stack actions when the props are omitted', () => {
+    const { container } = render(<MenuBar {...props} />);
+    expect(byText(container, 'Open Stack...')).toBeUndefined();
+    expect(byText(container, 'New Stack')).toBeUndefined();
+  });
+
+  it('renders native buttons that call their callbacks on click', () => {
+    const onOpenStack = vi.fn();
+    const onNewStack = vi.fn();
+    const { container } = render(
+      <MenuBar {...props} onOpenStack={onOpenStack} onNewStack={onNewStack} />,
+    );
+    const open = byText(container, 'Open Stack...')!;
+    const create = byText(container, 'New Stack')!;
+    expect(open.tagName.toLowerCase()).toBe('button');
+    expect(create.tagName.toLowerCase()).toBe('button');
+    act(() => open.click());
+    expect(onOpenStack).toHaveBeenCalledOnce();
+    expect(onNewStack).not.toHaveBeenCalled();
+    act(() => create.click());
+    expect(onNewStack).toHaveBeenCalledOnce();
+  });
+
+  it('activates with Enter and Space from the keyboard', async () => {
+    const onOpenStack = vi.fn();
+    const onNewStack = vi.fn();
+    const { container } = render(
+      <MenuBar {...props} onOpenStack={onOpenStack} onNewStack={onNewStack} />,
+    );
+    byText(container, 'Open Stack...')!.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(onOpenStack).toHaveBeenCalledOnce();
+    byText(container, 'New Stack')!.focus();
+    await userEvent.keyboard(' ');
+    expect(onNewStack).toHaveBeenCalledOnce();
+  });
+});
+
 describe('MenuBar — aria-label attributes', () => {
   it('Previous button has aria-label="Previous card"', () => {
     const { container } = render(

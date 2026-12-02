@@ -21,11 +21,16 @@ import {
   moveObject,
   saveStack,
   importStackFromText,
+  createBlankStack,
 } from '../engine/index';
 import type { Stack } from '../engine/index';
 import type { AsyncEnvironment, AgentHook } from '../engine/index';
 import { createAgentHook } from './agent-client';
-import { sampleStack } from './sample-stack';
+import { defaultStack } from './stacks/registry';
+import type { StackEntry } from './stacks/registry';
+import { loadFromStorage, clearStorage } from './stack-storage';
+import { useAutosave } from './useAutosave';
+import { RestorePrompt, OpenStackDialog, ConfirmDialog } from './LibraryDialogs';
 import { MenuBar } from './MenuBar';
 import CardView from './CardView';
 import { SidePanel } from './SidePanel';
@@ -56,7 +61,14 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
   const hook = agentHook ?? defaultHook;
   // Synchronous guard so rapid double clicks can't start two runs before state updates.
   const pendingRef = useRef<Set<string>>(new Set());
-  const [stack, setStack] = useState<Stack>(sampleStack);
+  const [stack, setStack] = useState<Stack>(defaultStack);
+  const [dirty, setDirty] = useState(false);
+  const [dialog, setDialog] = useState<null | 'open' | 'confirm-open' | 'confirm-new'>(null);
+  const [pendingEntry, setPendingEntry] = useState<StackEntry | null>(null);
+  const [restoreCandidate, setRestoreCandidate] = useState<Stack | null>(() => loadFromStorage());
+  const autosaveEnabled = restoreCandidate === null;
+  const openerRef = useRef<HTMLElement | null>(null);
+  useAutosave(stack, autosaveEnabled);
   const [scriptError, setScriptError] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>('browse');
   const [selected, setSelected] = useState<Selection | null>(null);
@@ -99,6 +111,76 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
     });
   }
 
+  // Edits mark the stack Dirty; accepts a value or an updater like setStack.
+  function editStack(next: Stack | ((prev: Stack) => Stack)): void {
+    setStack(next);
+    setDirty(true);
+  }
+
+  // Replaces the whole stack (open, new, restore, import) and resets transient state.
+  function replaceStack(next: Stack): void {
+    setStack(next);
+    setSelected(null);
+    setToolbarError(null);
+    setPanelError(null);
+    setImportError(null);
+    setScriptError(null);
+    setDirty(false);
+  }
+
+  function rememberOpener(): void {
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
+
+  function restoreFocus(): void {
+    openerRef.current?.focus();
+  }
+
+  function handleOpenStack(): void {
+    rememberOpener();
+    setDialog('open');
+  }
+
+  function handleNewStack(): void {
+    rememberOpener();
+    if (dirty) {
+      setDialog('confirm-new');
+    } else {
+      replaceStack(createBlankStack());
+    }
+  }
+
+  function handleSelectEntry(entry: StackEntry): void {
+    if (dirty) {
+      setPendingEntry(entry);
+      setDialog('confirm-open');
+    } else {
+      replaceStack(entry.stack);
+      setDialog(null);
+    }
+  }
+
+  function closeDialog(): void {
+    setDialog(null);
+    setPendingEntry(null);
+  }
+
+  function handleConfirmContinue(): void {
+    if (dialog === 'confirm-open' && pendingEntry) replaceStack(pendingEntry.stack);
+    else if (dialog === 'confirm-new') replaceStack(createBlankStack());
+    closeDialog();
+  }
+
+  function handleRestore(): void {
+    if (restoreCandidate) replaceStack(restoreCandidate);
+    setRestoreCandidate(null);
+  }
+
+  function handleStartFresh(): void {
+    clearStorage();
+    setRestoreCandidate(null);
+  }
+
   function resolveSelected(): SidePanelSelection {
     if (!selected) return null;
     const card = stack.cards.find((c) => c.id === selected.cardId);
@@ -115,7 +197,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
     if (!selected) return;
     const result = renameObject(stack, selected.cardId, selected.objectId, name);
     if (result.ok) {
-      setStack(result.value);
+      editStack(result.value);
       setPanelError(null);
     } else {
       setPanelError(result.error.message);
@@ -126,7 +208,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
     if (!selected) return;
     const result = setFieldTextValue(stack, selected.cardId, selected.objectId, text);
     if (result.ok) {
-      setStack(result.value);
+      editStack(result.value);
       setPanelError(null);
     } else {
       setPanelError(result.error.message);
@@ -137,7 +219,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
     if (!selected) return;
     const result = setObjectScript(stack, selected.cardId, selected.objectId, script);
     if (result.ok) {
-      setStack(result.value);
+      editStack(result.value);
       setPanelError(null);
     } else {
       setPanelError(result.error.message);
@@ -148,7 +230,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
     if (!selected || selected.kind !== 'button') return;
     const result = setButtonPersona(stack, selected.cardId, selected.objectId, persona);
     if (result.ok) {
-      setStack(result.value);
+      editStack(result.value);
       setPanelError(null);
     } else {
       setPanelError(result.error.message);
@@ -184,7 +266,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
     const list = kind === 'button' ? updated?.buttons : updated?.fields;
     const oldIds = new Set((kind === 'button' ? card.buttons : card.fields).map((o) => o.id));
     const created = list?.find((o) => !oldIds.has(o.id));
-    setStack(result.value);
+    editStack(result.value);
     setToolbarError(null);
     setPanelError(null);
     if (created) setSelected({ cardId: card.id, objectId: created.id, kind });
@@ -197,7 +279,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
       setToolbarError(result.error.message);
       return;
     }
-    setStack(result.value);
+    editStack(result.value);
     setSelected(null);
     setToolbarError(null);
     setPanelError(null);
@@ -211,7 +293,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
       setToolbarError(result.error.message);
       return;
     }
-    setStack(result.value);
+    editStack(result.value);
     setSelected(null);
     setToolbarError(null);
     setPanelError(null);
@@ -225,7 +307,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
       setToolbarError(result.error.message);
       return;
     }
-    setStack(result.value);
+    editStack(result.value);
     setSelected(null);
     setToolbarError(null);
     setPanelError(null);
@@ -240,6 +322,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
     a.download = `${stack.name}.json`;
     a.click();
     URL.revokeObjectURL(url);
+    setDirty(false);
   }
 
   function handleImportClick(): void {
@@ -255,11 +338,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
       const text = typeof reader.result === 'string' ? reader.result : '';
       const result = importStackFromText(text);
       if (result.ok) {
-        setStack(result.value);
-        setSelected(null);
-        setToolbarError(null);
-        setPanelError(null);
-        setImportError(null);
+        replaceStack(result.value);
       } else {
         setImportError(`Could not import the file: ${result.error.message}`);
       }
@@ -312,7 +391,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
     if (!card) return;
     // Stale ids (object deleted mid-drag) return an error; keep the last good stack.
     const result = moveObject(stack, card.id, objectId, x, y);
-    if (result.ok) setStack(result.value);
+    if (result.ok) editStack(result.value);
   }
 
   function handleObjectDrag(id: string, dx: number, dy: number, startRect: DragRect): void {
@@ -337,7 +416,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
   function handleFieldChange(cardId: string, fieldId: string, text: string): void {
     const result = setFieldText(stack, cardId, fieldId, text);
     if (result.ok) {
-      setStack(result.value);
+      editStack(result.value);
     }
   }
 
@@ -479,11 +558,11 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
         console.error(msg);
         // Req 10.3: keep changes made before a failed ask-agent statement.
         // Other script errors discard all changes, as before.
-        if (askFailed && ops.length > 0) setStack(applyOps);
+        if (askFailed && ops.length > 0) editStack(applyOps);
         setScriptError(msg);
         return;
       }
-      if (ops.length > 0) setStack(applyOps);
+      if (ops.length > 0) editStack(applyOps);
     } finally {
       pendingRef.current.delete(buttonId);
       removePending(buttonId);
@@ -504,7 +583,27 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
         onNext={handleNext}
         mode={mode}
         onToggleMode={handleToggleMode}
+        onOpenStack={handleOpenStack}
+        onNewStack={handleNewStack}
       />
+      {restoreCandidate !== null && (
+        <RestorePrompt onRestore={handleRestore} onStartFresh={handleStartFresh} />
+      )}
+      {restoreCandidate === null && dialog === 'open' && (
+        <OpenStackDialog
+          onSelect={handleSelectEntry}
+          onCancel={closeDialog}
+          onClose={restoreFocus}
+        />
+      )}
+      {restoreCandidate === null && (dialog === 'confirm-open' || dialog === 'confirm-new') && (
+        <ConfirmDialog
+          message="You have unsaved changes. Replace the current stack?"
+          onContinue={handleConfirmContinue}
+          onCancel={closeDialog}
+          onClose={restoreFocus}
+        />
+      )}
       <div style={{ marginTop: 'var(--hc-menu-height)', flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
         {mode === 'author' && (
           <div

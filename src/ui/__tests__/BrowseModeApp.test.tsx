@@ -215,7 +215,9 @@ describe('BrowseModeApp — script error surfacing', () => {
       (b) =>
         b.getAttribute('aria-label') !== 'Previous card' &&
         b.getAttribute('aria-label') !== 'Next card' &&
-        b.getAttribute('aria-label') !== 'Author mode',
+        b.getAttribute('aria-label') !== 'Author mode' &&
+        b.textContent !== 'Open Stack...' &&
+        b.textContent !== 'New Stack',
     );
     expect(cardBtn, 'Expected at least one card button').not.toBeNull();
 

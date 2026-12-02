@@ -8,10 +8,12 @@ interface MenuBarProps {
   onNext: () => void;
   mode?: 'browse' | 'author';
   onToggleMode?: () => void;
+  onOpenStack?: () => void;
+  onNewStack?: () => void;
 }
 
 export function MenuBar(props: MenuBarProps): React.JSX.Element {
-  const { stackName, currentCardIndex, totalCards, onPrev, onNext, mode = 'browse', onToggleMode } = props;
+  const { stackName, currentCardIndex, totalCards, onPrev, onNext, mode = 'browse', onToggleMode, onOpenStack, onNewStack } = props;
   const isAuthor = mode === 'author';
 
   return (
@@ -48,6 +50,26 @@ export function MenuBar(props: MenuBarProps): React.JSX.Element {
 
       {/* Navigation buttons */}
       <div style={{ display: 'flex', gap: '4px', flexShrink: 0 }}>
+        {onOpenStack && (
+          <button
+            type="button"
+            onClick={onOpenStack}
+            className="hc-button"
+            style={{ padding: '0 6px', height: '16px', fontSize: '11px' }}
+          >
+            Open Stack...
+          </button>
+        )}
+        {onNewStack && (
+          <button
+            type="button"
+            onClick={onNewStack}
+            className="hc-button"
+            style={{ padding: '0 6px', height: '16px', fontSize: '11px', marginRight: '4px' }}
+          >
+            New Stack
+          </button>
+        )}
         {onToggleMode && (
         <button
           type="button"

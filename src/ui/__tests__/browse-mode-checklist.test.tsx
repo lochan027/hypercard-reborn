@@ -347,8 +347,10 @@ describe('Browse Mode UI checklist', () => {
     const { getByRole } = render(<BrowseModeApp />);
     const user = userEvent.setup();
 
-    // The MenuBar has three controls (Author mode, Previous card, Next card) before the card buttons.
-    // Tab order: Author mode → Previous card → Next card → Put Hello (first card button)
+    // The MenuBar has five controls before the card buttons.
+    // Tab order: Open Stack... → New Stack → Author mode → Previous card → Next card → Put Hello
+    await user.tab(); // → Open Stack...
+    await user.tab(); // → New Stack
     await user.tab(); // → Author mode
     await user.tab(); // → Previous card
     await user.tab(); // → Next card

@@ -1,0 +1,60 @@
+/* Modal dialogs for the stack library. 1-bit: black and white only. */
+.hc-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  background-color: var(--hc-white);
+  background-image: repeating-conic-gradient(var(--hc-black) 0% 25%, var(--hc-white) 0% 50%);
+  background-size: 2px 2px;
+}
+
+.hc-dialog {
+  min-width: 260px;
+  max-width: 420px;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+  border: var(--hc-border);
+  box-shadow: 4px 4px 0 var(--hc-black);
+  font-family: var(--hc-font);
+  font-size: 12px;
+}
+
+.hc-dialog__title {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hc-dialog__message {
+  margin: 0 0 12px;
+}
+
+.hc-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.hc-dialog__button {
+  font-family: var(--hc-font);
+  font-size: 12px;
+  padding: 4px 12px;
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+  border: var(--hc-border);
+  cursor: pointer;
+}
+
+.hc-dialog__button:hover,
+.hc-dialog__button:focus-visible {
+  background-color: var(--hc-black);
+  color: var(--hc-white);
+  outline: 2px solid var(--hc-white);
+  outline-offset: -4px;
+}
