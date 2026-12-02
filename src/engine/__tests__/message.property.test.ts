@@ -10,7 +10,7 @@
 import { describe, it } from 'vitest';
 import * as fc from 'fast-check';
 import { dispatchMessage } from '../message';
-import type { Stack, Card, Button, Field, Background, Rect } from '../stack-types';
+import type { Stack } from '../stack-types';
 import type { MessageTarget, HyperTalkMessage } from '../message';
 import { expect } from 'vitest';
 
@@ -23,18 +23,6 @@ const idArb: fc.Arbitrary<string> = fc
   .stringMatching(/^[a-z][a-z0-9]{3,8}$/)
   .filter((s) => s.length > 0);
 
-/** Non-empty display name */
-const nameArb: fc.Arbitrary<string> = fc
-  .stringMatching(/^[A-Za-z][A-Za-z0-9 ]{1,10}$/)
-  .filter((s) => s.trim().length > 0);
-
-/** Valid Rect with non-negative dimensions */
-const rectArb: fc.Arbitrary<Rect> = fc.record({
-  x: fc.integer({ min: 0, max: 500 }),
-  y: fc.integer({ min: 0, max: 500 }),
-  w: fc.integer({ min: 1, max: 300 }),
-  h: fc.integer({ min: 1, max: 300 }),
-});
 
 /** A handler name that is a safe identifier (no special chars) */
 const handlerNameArb: fc.Arbitrary<string> = fc
@@ -49,35 +37,6 @@ function makeHandlerScript(handlerName: string): string {
 // ---------------------------------------------------------------------------
 // Object arbitraries
 // ---------------------------------------------------------------------------
-
-function buttonArb(id: string): fc.Arbitrary<Button> {
-  return fc.record({
-    id: fc.constant(id),
-    name: nameArb,
-    rect: rectArb,
-    style: fc.constantFrom('default' as const, 'transparent' as const),
-    script: fc.constant(undefined as string | undefined),
-  });
-}
-
-function fieldArb(id: string): fc.Arbitrary<Field> {
-  return fc.record({
-    id: fc.constant(id),
-    name: nameArb,
-    rect: rectArb,
-    text: fc.constant(''),
-    script: fc.constant(undefined as string | undefined),
-  });
-}
-
-function backgroundArb(bgId: string, script?: string): fc.Arbitrary<Background> {
-  return fc.record({
-    id: fc.constant(bgId),
-    name: nameArb,
-    fields: fc.constant([]),
-    script: fc.constant(script),
-  });
-}
 
 // ---------------------------------------------------------------------------
 // Stack builder helpers

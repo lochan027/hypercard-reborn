@@ -25,7 +25,7 @@ beforeAll(() => {
 let container: HTMLDivElement;
 let root: Root;
 
-function mount(el: JSX.Element): void {
+function mount(el: React.JSX.Element): void {
   container = document.createElement('div');
   document.body.appendChild(container);
   root = createRoot(container);
@@ -98,7 +98,7 @@ describe('SidePanel — presentation', () => {
 
   it('labels the name input "Name / Label" for a button and shows no text area', () => {
     mount(panel({ kind: 'button', button }));
-    expect(labelTexts()).toEqual(['Name / Label']);
+    expect(labelTexts()).toEqual(['Name / Label', 'Persona']);
     // Only the Script editor textarea is present; no field "Text" textarea.
     const areas = Array.from(container.querySelectorAll('textarea'));
     expect(areas.map((a) => a.getAttribute('aria-label'))).toEqual(['Script']);

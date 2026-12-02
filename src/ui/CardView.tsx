@@ -13,6 +13,7 @@ interface CardViewProps {
   selectedId?: string | null;
   onObjectSelect?: (id: string) => void;
   onCanvasBackgroundClick?: () => void;
+  pendingButtonIds?: ReadonlySet<string>;
 }
 
 type Props = CardViewProps & ObjectDragHandlers;
@@ -28,10 +29,11 @@ function CardView({
   selectedId = null,
   onObjectSelect,
   onCanvasBackgroundClick,
+  pendingButtonIds,
   onObjectDrag,
   onObjectDragEnd,
   onObjectArrowMove,
-}: Props): JSX.Element {
+}: Props): React.JSX.Element {
   const card = stack.cards.length > 0 ? currentCard(stack) : null;
 
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -115,6 +117,7 @@ function CardView({
             selected={selectedId === button.id}
             onSelect={onObjectSelect}
             scale={scale}
+            pending={pendingButtonIds?.has(button.id) ?? false}
             onObjectDrag={onObjectDrag}
             onObjectDragEnd={onObjectDragEnd}
             onObjectArrowMove={onObjectArrowMove}

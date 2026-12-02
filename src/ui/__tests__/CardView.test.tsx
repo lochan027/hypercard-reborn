@@ -11,7 +11,6 @@
 // @vitest-environment jsdom
 
 import { describe, it, expect, vi, afterEach, beforeAll } from 'vitest';
-import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
 import type { Stack } from '../../engine/index';

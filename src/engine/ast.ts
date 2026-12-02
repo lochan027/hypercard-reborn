@@ -100,6 +100,13 @@ export interface AnswerStmt {
   line: number;
 }
 
+export interface AskStmt {
+  kind: 'AskStmt';
+  expr: Expr;
+  container: Container;
+  line: number;
+}
+
 export type Stmt =
   | HandlerDecl
   | PutStmt
@@ -109,4 +116,5 @@ export type Stmt =
   | GoToCardStmt
   | GoToNextStmt
   | GoPrevStmt
-  | AnswerStmt;
+  | AnswerStmt
+  | AskStmt;

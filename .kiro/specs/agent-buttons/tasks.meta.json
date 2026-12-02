@@ -1,0 +1,986 @@
+{
+  "pbtResults": {
+    "1.6 Write property test for malformed ask-agent statements": {
+      "status": "passed",
+      "lastRunTimestamp": 1796023706598
+    },
+    "1.5 Write property test for the ask-agent parse/print round-trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796023711302
+    },
+    "3.4 Write property test that the engine never throws on ask-agent programs": {
+      "status": "passed",
+      "lastRunTimestamp": 1796023864095
+    },
+    "3.5 Write property test for successful/failing ask-agent execution": {
+      "status": "passed",
+      "lastRunTimestamp": 1796023864717
+    },
+    "3.7 Write property test for empty prompt and missing hook": {
+      "status": "passed",
+      "lastRunTimestamp": 1796023866810
+    },
+    "3.6 Write property test that non-ask-agent scripts are unaffected": {
+      "status": "passed",
+      "lastRunTimestamp": 1796023867682
+    },
+    "5.4 Write property test for persona save/load round-trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796023992961
+    },
+    "5.6 Write property test for `setButtonPersona`'s three-way behaviour": {
+      "status": "passed",
+      "lastRunTimestamp": 1796023993701
+    },
+    "5.5 Write property test for rejecting invalid loaded personas": {
+      "status": "passed",
+      "lastRunTimestamp": 1796023999986
+    },
+    "7.7 Write property test for demo-mode determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1796024102363
+    },
+    "7.6 Write property test for the rate limiter's sliding window": {
+      "status": "passed",
+      "lastRunTimestamp": 1796024103941
+    },
+    "7.5 Write property test for request validation ordering and limits": {
+      "status": "passed",
+      "lastRunTimestamp": 1796024104865
+    },
+    "8.4 Write property test for LLM failure-mode mapping": {
+      "status": "passed",
+      "lastRunTimestamp": 1796024235165
+    },
+    "10.3 Write property test that the agent client never throws and resolves within the timeout": {
+      "status": "passed",
+      "lastRunTimestamp": 1796024325782
+    },
+    "13.4 Write property test that the UI never gets stuck on a slow or failing agent call": {
+      "status": "passed",
+      "lastRunTimestamp": 1796024733645
+    }
+  },
+  "executionHistory": {
+    "1.1 Add `ASK`/`AGENT` keywords and the `AskStmt` AST node": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590496
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023595527
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023621401
+      }
+    ],
+    "1.2 Implement `parseAskAgent` in the parser": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590539
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023626948
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023655972
+      }
+    ],
+    "1.3 Implement `AskStmt` printing": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590572
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023627462
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023656639
+      }
+    ],
+    "1.4 Write unit tests for tokenizing, parsing and printing `ask agent`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590598
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023659096
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023717709
+      }
+    ],
+    "1.5 Write property test for the ask-agent parse/print round-trip": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590628
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023659828
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023718588
+      }
+    ],
+    "1.6 Write property test for malformed ask-agent statements": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590653
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023660425
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023719034
+      }
+    ],
+    "2. Checkpoint - Ensure tokenizer/parser/printer tests pass": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590680
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023721291
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023734143
+      }
+    ],
+    "3.1 Extract shared expression evaluation and step-limit checking": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590705
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023737353
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023772763
+      }
+    ],
+    "3.2 Implement `AgentHook`, `AsyncEnvironment` and `interpretAsync`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590731
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023777588
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023821448
+      }
+    ],
+    "3.3 Write unit tests for `interpretAsync`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590753
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023826185
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023873836
+      }
+    ],
+    "3.4 Write property test that the engine never throws on ask-agent programs": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590780
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023826222
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023874536
+      }
+    ],
+    "3.5 Write property test for successful/failing ask-agent execution": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590803
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023826255
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023876161
+      }
+    ],
+    "3.6 Write property test that non-ask-agent scripts are unaffected": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590830
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023826289
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023876200
+      }
+    ],
+    "3.7 Write property test for empty prompt and missing hook": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590857
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023826712
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023876479
+      }
+    ],
+    "4. Checkpoint - Ensure interpreter tests pass": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590884
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023880437
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023895328
+      }
+    ],
+    "5.1 Add `persona` to the `Button` type and validate it": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590908
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023899827
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023924770
+      }
+    ],
+    "5.2 Implement `setButtonPersona` in the stack editor": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590949
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023927080
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023957383
+      }
+    ],
+    "5.3 Write unit tests for persona validation and editing": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590973
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023959940
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024005414
+      }
+    ],
+    "5.4 Write property test for persona save/load round-trip": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023590997
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023960682
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024006160
+      }
+    ],
+    "5.5 Write property test for rejecting invalid loaded personas": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591019
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023961475
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024007038
+      }
+    ],
+    "5.6 Write property test for `setButtonPersona`'s three-way behaviour": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591046
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023962064
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024007550
+      }
+    ],
+    "6. Checkpoint - Ensure engine tests pass": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591068
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024009997
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024021588
+      }
+    ],
+    "7.1 Implement `parseAgentRequest`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591091
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024025358
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024065017
+      }
+    ],
+    "7.2 Implement `clientIp` and the in-memory `rateLimiter`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591114
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024025399
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024065812
+      }
+    ],
+    "7.3 Implement `demoAnswer`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591139
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024025883
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024066639
+      }
+    ],
+    "7.4 Write unit tests for the validation, rate-limiter and demo helpers": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591164
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024069201
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024111693
+      }
+    ],
+    "7.5 Write property test for request validation ordering and limits": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591189
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024070009
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024112510
+      }
+    ],
+    "7.6 Write property test for the rate limiter's sliding window": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591216
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024070787
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024113332
+      }
+    ],
+    "7.7 Write property test for demo-mode determinism": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591240
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024071471
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024114153
+      }
+    ],
+    "8.1 Implement `callLlmApi`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591264
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024116543
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024148060
+      }
+    ],
+    "8.2 Implement the `handler` entry point and `sendError`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591288
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024150614
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024184411
+      }
+    ],
+    "8.3 Write unit tests for the endpoint handler and `callLlmApi`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591315
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024189272
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024242569
+      }
+    ],
+    "8.4 Write property test for LLM failure-mode mapping": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591338
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024190025
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024243178
+      }
+    ],
+    "9. Checkpoint - Ensure server-side tests pass": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591364
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024245266
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024263285
+      }
+    ],
+    "10.1 Implement `createAgentHook`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591387
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024265806
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024292292
+      }
+    ],
+    "10.2 Write unit tests for `createAgentHook`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591414
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024294992
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024335130
+      }
+    ],
+    "10.3 Write property test that the agent client never throws and resolves within the timeout": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591440
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024295575
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024335848
+      }
+    ],
+    "11.1 Add the Persona field to `SidePanel`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591467
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024338206
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024367698
+      }
+    ],
+    "11.2 Wire `onPersona` in `BrowseModeApp`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591506
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024371279
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024395437
+      }
+    ],
+    "11.3 Write unit tests for the Persona input": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591533
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024398107
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024473266
+      }
+    ],
+    "12.1 Add a `pending` prop to `ButtonComponent`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591559
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024475932
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024507191
+      }
+    ],
+    "12.2 Write unit tests for the pending button state": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591583
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024511455
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024558051
+      }
+    ],
+    "13.1 Track pending agent buttons and mount state in `BrowseModeApp`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591605
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024560638
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024589042
+      }
+    ],
+    "13.2 Convert `handleButtonClick` to use `interpretAsync` and record-and-replay environment ops": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591629
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024591738
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024656944
+      }
+    ],
+    "13.3 Write unit/integration tests for the end-to-end ask-agent flow": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591650
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024659737
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024740746
+      }
+    ],
+    "13.4 Write property test that the UI never gets stuck on a slow or failing agent call": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591675
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024662205
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024741534
+      }
+    ],
+    "14. Checkpoint - Ensure UI tests pass": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591703
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024743807
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024760960
+      }
+    ],
+    "15.1 Update the README and add `.env.example`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591731
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024763166
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796056149562
+      }
+    ],
+    "15.2 Write a test that the documentation mentions the required values": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591757
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796056151814
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796056165588
+      }
+    ],
+    "16. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023591782
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796056167578
+      },
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796110492945
+      }
+    ],
+    "1. Add the `ask agent` statement to the tokenizer, AST, parser and printer": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023719061
+      }
+    ],
+    "3. Implement the asynchronous interpreter path for `ask agent`": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796023876527
+      }
+    ],
+    "5. Add the `persona` property to Button, its validation, and an editor operation": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024007638
+      }
+    ],
+    "7. Implement the Agent_Endpoint's pure request-validation and support helpers": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024114191
+      }
+    ],
+    "8. Implement `callLlmApi` and wire the Agent_Endpoint handler": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024243217
+      }
+    ],
+    "10. Implement the Agent_Client": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024335888
+      }
+    ],
+    "11. Add the Persona input to the author-mode Side_Panel": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024473301
+      }
+    ],
+    "12. Implement the Thinking_State on buttons": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024558093
+      }
+    ],
+    "13. Make `handleButtonClick` asynchronous and wire ask-agent end to end": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796024741579
+      }
+    ],
+    "15. Document configuration": [
+      {
+        "executionId": "f6b1939c-d5d1-420d-9cd5-662dff13b4e8",
+        "chatSessionId": "sess_d516576c-74a0-444a-b565-3ae715789feb",
+        "timestamp": 1796056165627
+      }
+    ]
+  }
+}

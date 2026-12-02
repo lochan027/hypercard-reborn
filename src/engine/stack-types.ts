@@ -26,6 +26,7 @@ export interface Button {
   rect: Rect;
   script?: string;
   style: ButtonStyle;
+  persona?: string;
 }
 
 export interface Field {

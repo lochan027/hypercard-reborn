@@ -11,6 +11,7 @@ interface ButtonComponentProps {
   selected?: boolean;
   onSelect?: (id: string) => void;
   scale?: number;
+  pending?: boolean;
 }
 
 type Props = ButtonComponentProps & ObjectDragHandlers;
@@ -23,9 +24,9 @@ export const SELECTED_STYLE = {
 } as const;
 
 function ButtonComponent({
-  button, cardId, onClick, mode = 'browse', selected = false, onSelect, scale = 1,
+  button, cardId, onClick, mode = 'browse', selected = false, onSelect, scale = 1, pending = false,
   onObjectDrag, onObjectDragEnd, onObjectArrowMove,
-}: Props): JSX.Element {
+}: Props): React.JSX.Element {
   const { x, y, w, h } = button.rect;
   const dragProps = useObjectDrag<HTMLButtonElement>({
     id: button.id, rect: button.rect, scale, enabled: mode === 'author', selected,
@@ -38,6 +39,7 @@ function ButtonComponent({
       onSelect?.(button.id);
       return;
     }
+    if (pending) return;
     onClick(cardId, button.id);
   }
 
@@ -51,13 +53,19 @@ function ButtonComponent({
       return;
     }
     if (e.key === 'Enter') {
+      if (pending) {
+        e.preventDefault();
+        return;
+      }
       onClick(cardId, button.id);
     }
   }
 
-  return (
+  const showPending = pending && mode !== 'author';
+
+  const buttonEl = (
     <button
-      className="hc-button"
+      className={showPending ? 'hc-button hc-button--pending' : 'hc-button'}
       style={{
         position: 'absolute',
         left: x,
@@ -68,6 +76,8 @@ function ButtonComponent({
         ...(mode === 'author' ? { touchAction: 'none' } : {}),
       }}
       aria-pressed={mode === 'author' ? selected : undefined}
+      aria-disabled={showPending ? true : undefined}
+      aria-busy={showPending ? true : undefined}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       onPointerDown={dragProps.onPointerDown}
@@ -77,6 +87,21 @@ function ButtonComponent({
     >
       {button.name}
     </button>
+  );
+
+  if (!showPending) return buttonEl;
+
+  return (
+    <>
+      {buttonEl}
+      <span
+        role="status"
+        className="hc-button-status"
+        style={{ position: 'absolute', left: x, top: y + h + 2 }}
+      >
+        thinking...
+      </span>
+    </>
   );
 }
 

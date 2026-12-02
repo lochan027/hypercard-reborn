@@ -10,6 +10,7 @@ import type {
   Stack,
 } from './stack-types';
 import { ok, err, type Result, type EngineError } from './result';
+import { MAX_PERSONA_LENGTH } from './stack-editor';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -131,12 +132,24 @@ export function validateButton(value: unknown): Result<Button, EngineError> {
     return err(`Button.style must be one of: ${[...BUTTON_STYLES].join(', ')}`);
   }
 
+  if (value.persona !== undefined) {
+    if (typeof value.persona !== 'string') {
+      return err(`Button '${value.name}' persona must be a string if present`);
+    }
+    if (value.persona.length > MAX_PERSONA_LENGTH) {
+      return err(
+        `Button '${value.name}' persona must be at most ${MAX_PERSONA_LENGTH} characters`,
+      );
+    }
+  }
+
   return ok({
     id: value.id,
     name: value.name,
     rect: rectResult.value,
     script: typeof value.script === 'string' ? value.script : undefined,
     style: value.style as ButtonStyle,
+    ...(typeof value.persona === 'string' ? { persona: value.persona } : {}),
   });
 }
 

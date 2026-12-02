@@ -21,7 +21,7 @@ type Props = FieldComponentProps & ObjectDragHandlers;
 function FieldComponent({
   field, cardId, stack, onChange, mode = 'browse', selected = false, onSelect, scale = 1,
   onObjectDrag, onObjectDragEnd, onObjectArrowMove,
-}: Props): JSX.Element {
+}: Props): React.JSX.Element {
   const dragProps = useObjectDrag<HTMLTextAreaElement>({
     id: field.id, rect: field.rect, scale, enabled: mode === 'author', selected,
     onSelect, onObjectDrag, onObjectDragEnd, onObjectArrowMove,

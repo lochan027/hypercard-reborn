@@ -14,6 +14,7 @@ import type {
   GoToNextStmt,
   GoPrevStmt,
   AnswerStmt,
+  AskStmt,
   NumberLit,
   StringLit,
   VarRef,
@@ -156,8 +157,10 @@ class Parser {
         return this.parseGo();
       case 'ANSWER':
         return this.parseAnswer();
+      case 'ASK':
+        return this.parseAskAgent();
       default:
-        return err(`I didn't understand '${token.value}'. Expected a statement like 'put', 'get', 'if', 'repeat', 'go', or 'answer'`, token.line);
+        return err(`I didn't understand '${token.value}'. Expected a statement like 'put', 'get', 'if', 'repeat', 'go', 'answer', or 'ask agent'`, token.line);
     }
   }
 
@@ -182,6 +185,35 @@ class Parser {
     if (!nl.ok) return nl;
 
     return ok<PutStmt>({ kind: 'PutStmt', expr: expr.value, container: container.value, line });
+  }
+
+  private parseAskAgent(): Result<AskStmt, EngineError> {
+    const askToken = this.expect('ASK');
+    if (!askToken.ok) return askToken;
+    const line = askToken.value.line;
+
+    const agentToken = this.peek();
+    if (agentToken.kind !== 'AGENT') {
+      return err(`Expected 'agent' after 'ask' but found '${agentToken.value}'`, agentToken.line);
+    }
+    this.advance();
+
+    const expr = this.parseExpr();
+    if (!expr.ok) return expr;
+
+    const intoToken = this.peek();
+    if (intoToken.kind !== 'INTO') {
+      return err(`Expected 'into' after the prompt in an 'ask agent' statement but found '${intoToken.value}'`, intoToken.line);
+    }
+    this.advance();
+
+    const container = this.parseContainer();
+    if (!container.ok) return container;
+
+    const nl = this.expectNewlineOrEof();
+    if (!nl.ok) return nl;
+
+    return ok<AskStmt>({ kind: 'AskStmt', expr: expr.value, container: container.value, line });
   }
 
   private parseGet(): Result<GetStmt, EngineError> {

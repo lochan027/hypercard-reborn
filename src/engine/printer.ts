@@ -57,6 +57,8 @@ export function printStmt(stmt: Stmt, depth: number): string {
       return `${pad}go to previous`;
     case 'AnswerStmt':
       return `${pad}answer ${printExpr(stmt.expr)}`;
+    case 'AskStmt':
+      return `${pad}ask agent ${printExpr(stmt.expr)} into ${printExpr(stmt.container)}`;
   }
 }
 

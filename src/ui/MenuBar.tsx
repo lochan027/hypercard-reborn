@@ -10,7 +10,7 @@ interface MenuBarProps {
   onToggleMode?: () => void;
 }
 
-export function MenuBar(props: MenuBarProps): JSX.Element {
+export function MenuBar(props: MenuBarProps): React.JSX.Element {
   const { stackName, currentCardIndex, totalCards, onPrev, onNext, mode = 'browse', onToggleMode } = props;
   const isAuthor = mode === 'author';
 

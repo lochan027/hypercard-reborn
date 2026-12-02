@@ -27,7 +27,7 @@ afterEach(() => {
   container.remove();
 });
 
-function Harness({ initial }: { initial: string }): JSX.Element {
+function Harness({ initial }: { initial: string }): React.JSX.Element {
   const [value, setValue] = useState(initial);
   return <ScriptEditor value={value} onChange={setValue} />;
 }

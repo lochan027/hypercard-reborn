@@ -122,7 +122,7 @@ const flatStmtArb: fc.Arbitrary<Stmt> = fc.oneof(
 
 // ── Full statement arbitrary (depth ≤ 2) ─────────────────────────────────────
 
-const stmtArb: fc.Arbitrary<Stmt> = fc.letrec<{ stmt: Stmt }>((tie) => ({
+const stmtArb: fc.Arbitrary<Stmt> = fc.letrec<{ stmt: Stmt }>(() => ({
   stmt: fc.oneof(
     { depthIdentifier: 'stmt', maxDepth: 2, withCrossShrink: true },
     // Flat statements (leaves)

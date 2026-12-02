@@ -8,7 +8,6 @@
 import { describe, it, expect, afterEach, beforeAll, beforeEach } from 'vitest';
 import { createRoot, type Root } from 'react-dom/client';
 import { act } from 'react';
-// @ts-expect-error node types are not in the app tsconfig; vitest runs in node
 import { readFileSync } from 'node:fs';
 import BrowseModeApp from '../BrowseModeApp';
 

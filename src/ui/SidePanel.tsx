@@ -13,6 +13,7 @@ export interface SidePanelProps {
   onRename: (name: string) => void;
   onFieldText: (text: string) => void;
   onScript?: (script: string) => void;
+  onPersona?: (persona: string) => void;
   error: string | null;
 }
 
@@ -21,8 +22,9 @@ export function SidePanel({
   onRename,
   onFieldText,
   onScript,
+  onPersona,
   error,
-}: SidePanelProps): JSX.Element {
+}: SidePanelProps): React.JSX.Element {
   return (
     <aside className="hc-side-panel" aria-label="Object properties">
       <div className="hc-side-panel-title"><span>Properties</span></div>
@@ -48,6 +50,18 @@ export function SidePanel({
                   rows={4}
                   value={selected.field.text}
                   onChange={(e) => onFieldText(e.target.value)}
+                />
+              </label>
+            )}
+            {selected.kind === 'button' && (
+              <label className="hc-side-panel-label">
+                Persona
+                <input
+                  type="text"
+                  className="hc-textarea hc-side-panel-input"
+                  aria-label="Persona"
+                  value={selected.button.persona ?? ''}
+                  onChange={(e) => onPersona?.(e.target.value)}
                 />
               </label>
             )}

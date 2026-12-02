@@ -21,6 +21,8 @@ export type TokenKind =
   | 'NEXT'
   | 'PREVIOUS'
   | 'ANSWER'
+  | 'ASK'
+  | 'AGENT'
   | 'FIELD'
   | 'BUTTON'
   | 'PLUS'
@@ -59,6 +61,8 @@ const KEYWORDS: Record<string, TokenKind> = {
   next: 'NEXT',
   previous: 'PREVIOUS',
   answer: 'ANSWER',
+  ask: 'ASK',
+  agent: 'AGENT',
   field: 'FIELD',
   button: 'BUTTON',
 };

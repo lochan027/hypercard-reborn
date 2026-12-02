@@ -12,8 +12,7 @@
 // @vitest-environment jsdom
 
 import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
-import React from 'react';
-import { render, screen, within, cleanup } from '@testing-library/react';
+import { render, within, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Stack } from '../../engine/index';
 

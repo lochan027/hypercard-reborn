@@ -13,7 +13,6 @@
 // @vitest-environment jsdom
 
 import { describe, it, expect, vi, afterEach, beforeAll } from 'vitest';
-import React from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { act } from 'react';
 import BrowseModeApp from '../BrowseModeApp';
@@ -166,7 +165,7 @@ describe('BrowseModeApp — field editing', () => {
 describe('BrowseModeApp — navigateNext error handling', () => {
   it('leaves the stack state unchanged when navigateNext returns err', () => {
     // Spy on navigateNext before mounting so the component picks up the spy.
-    vi.spyOn(engine, 'navigateNext').mockReturnValue({ ok: false, error: 'test error' });
+    vi.spyOn(engine, 'navigateNext').mockReturnValue({ ok: false, error: { message: 'test error', line: null } });
 
     setup();
     renderApp();

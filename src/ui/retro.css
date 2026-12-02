@@ -187,3 +187,23 @@
   padding: 2px 4px;
   font-weight: bold;
 }
+
+/* Agent button waiting on the LLM: dithered 1-bit fill, black on white. */
+.hc-button.hc-button--pending,
+.hc-button.hc-button--pending:hover {
+  background-color: var(--hc-white);
+  background-image: repeating-conic-gradient(var(--hc-black) 0% 25%, var(--hc-white) 0% 50%);
+  background-size: 2px 2px;
+  color: var(--hc-black);
+  border-style: dashed;
+  cursor: progress;
+}
+
+.hc-button-status {
+  font-family: var(--hc-font);
+  font-size: 12px;
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+  padding: 0 2px;
+  pointer-events: none;
+}

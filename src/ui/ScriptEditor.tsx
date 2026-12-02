@@ -27,7 +27,7 @@ export function ScriptEditor({
   onChange,
   id,
   'aria-label': ariaLabel = 'Script',
-}: ScriptEditorProps): JSX.Element {
+}: ScriptEditorProps): React.JSX.Element {
   const gutterRef = useRef<HTMLDivElement>(null);
   const lineCount = value.split('\n').length;
   const status = scriptStatus(value);

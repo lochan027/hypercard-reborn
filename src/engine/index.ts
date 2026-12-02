@@ -1,8 +1,14 @@
 export type { Result, EngineError } from './result';
 export { ok, err } from './result';
 
-export type { Environment, InterpreterResult } from './interpreter';
-export { interpret } from './interpreter';
+export type {
+  Environment,
+  InterpreterResult,
+  AgentHook,
+  AgentHookResult,
+  AsyncEnvironment,
+} from './interpreter';
+export { interpret, interpretAsync } from './interpreter';
 
 export { printExpr, printStmt, printProgram } from './printer';
 
@@ -30,6 +36,7 @@ export type {
   GoToNextStmt,
   GoPrevStmt,
   AnswerStmt,
+  AskStmt,
 } from './ast';
 
 // Stack model types
@@ -78,6 +85,8 @@ export {
   renameObject,
   setFieldTextValue,
   setObjectScript,
+  setButtonPersona,
+  MAX_PERSONA_LENGTH,
 } from './stack-editor';
 
 // Validator

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import type { CSSProperties } from 'react';
 import {
@@ -8,10 +8,11 @@ import {
   dispatchMessage,
   tokenize,
   parse,
-  interpret,
+  interpretAsync,
   renameObject,
   setFieldTextValue,
   setObjectScript,
+  setButtonPersona,
   addButton,
   addField,
   deleteObject,
@@ -22,7 +23,8 @@ import {
   importStackFromText,
 } from '../engine/index';
 import type { Stack } from '../engine/index';
-import type { Environment } from '../engine/index';
+import type { AsyncEnvironment, AgentHook } from '../engine/index';
+import { createAgentHook } from './agent-client';
 import { sampleStack } from './sample-stack';
 import { MenuBar } from './MenuBar';
 import CardView from './CardView';
@@ -40,7 +42,20 @@ interface Selection {
 
 const toolbarButtonStyle: CSSProperties = { padding: '2px 8px' };
 
-function BrowseModeApp(): JSX.Element {
+type RecordedOp =
+  | { kind: 'setField'; cardId: string; fieldId: string; value: string }
+  | { kind: 'goTo'; cardId: string };
+
+export interface BrowseModeAppProps {
+  /** Optional agent hook; tests can inject one. Defaults to createAgentHook(). */
+  agentHook?: AgentHook;
+}
+
+function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Element {
+  const defaultHook = useMemo(() => createAgentHook(), []);
+  const hook = agentHook ?? defaultHook;
+  // Synchronous guard so rapid double clicks can't start two runs before state updates.
+  const pendingRef = useRef<Set<string>>(new Set());
   const [stack, setStack] = useState<Stack>(sampleStack);
   const [scriptError, setScriptError] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>('browse');
@@ -50,6 +65,39 @@ function BrowseModeApp(): JSX.Element {
   const [importError, setImportError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const importButtonRef = useRef<HTMLButtonElement>(null);
+  const [pendingAgentButtons, setPendingAgentButtons] = useState<ReadonlySet<string>>(
+    () => new Set<string>(),
+  );
+  // Tracks mount state so async agent calls never set state after unmount (Req 11.6).
+  // Set true on every mount so React StrictMode's mount/unmount/mount cycle ends true.
+  const isMountedRef = useRef(true);
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
+  // Immutable updates; no-ops after unmount. Used by the async click handler.
+  function addPending(buttonId: string): void {
+    if (!isMountedRef.current) return;
+    setPendingAgentButtons((prev) => {
+      if (prev.has(buttonId)) return prev;
+      const next = new Set(prev);
+      next.add(buttonId);
+      return next;
+    });
+  }
+
+  function removePending(buttonId: string): void {
+    if (!isMountedRef.current) return;
+    setPendingAgentButtons((prev) => {
+      if (!prev.has(buttonId)) return prev;
+      const next = new Set(prev);
+      next.delete(buttonId);
+      return next;
+    });
+  }
 
   function resolveSelected(): SidePanelSelection {
     if (!selected) return null;
@@ -88,6 +136,17 @@ function BrowseModeApp(): JSX.Element {
   function handleScript(script: string): void {
     if (!selected) return;
     const result = setObjectScript(stack, selected.cardId, selected.objectId, script);
+    if (result.ok) {
+      setStack(result.value);
+      setPanelError(null);
+    } else {
+      setPanelError(result.error.message);
+    }
+  }
+
+  function handlePersona(persona: string): void {
+    if (!selected || selected.kind !== 'button') return;
+    const result = setButtonPersona(stack, selected.cardId, selected.objectId, persona);
     if (result.ok) {
       setStack(result.value);
       setPanelError(null);
@@ -282,7 +341,7 @@ function BrowseModeApp(): JSX.Element {
     }
   }
 
-  function handleButtonClick(cardId: string, buttonId: string): void {
+  async function handleButtonClick(cardId: string, buttonId: string): Promise<void> {
     // Scripts only run in browse mode.
     if (mode !== 'browse') return;
     // Check whether any level in the hierarchy handles mouseUp.
@@ -334,59 +393,101 @@ function BrowseModeApp(): JSX.Element {
       return;
     }
 
-    // Build environment that mutates stack state via React setters.
-    let currentStack = stack;
-    const env: Environment = {
+    // Ignore clicks on a button whose agent call is still running.
+    if (pendingRef.current.has(buttonId)) return;
+    pendingRef.current.add(buttonId);
+    addPending(buttonId);
+
+    // Record operations keyed by id; `working` only serves reads and name lookups.
+    let working = stack;
+    const ops: RecordedOp[] = [];
+    let askFailed = false;
+    const workingCard = () => working.cards[working.currentCardIndex];
+    const recordGoTo = (idx: number) => {
+      const target = working.cards[idx];
+      if (!target) return;
+      working = { ...working, currentCardIndex: idx };
+      ops.push({ kind: 'goTo', cardId: target.id });
+    };
+    const env: AsyncEnvironment = {
+      persona: btn?.persona ?? '',
+      askAgent: async (prompt, persona) => {
+        try {
+          const r = await hook(prompt, persona);
+          if (!r.ok) askFailed = true;
+          return r;
+        } catch (e) {
+          askFailed = true;
+          throw e;
+        }
+      },
       getField(name) {
-        const c = currentStack.cards[currentStack.currentCardIndex];
-        return c?.fields.find((f) => f.name === name)?.text ?? '';
+        return workingCard()?.fields.find((f) => f.name === name)?.text ?? '';
       },
       setField(name, value) {
-        const c = currentStack.cards[currentStack.currentCardIndex];
-        if (!c) return;
-        const field = c.fields.find((f) => f.name === name);
-        if (!field) return;
-        const r = setFieldText(currentStack, c.id, field.id, value);
-        if (r.ok) { currentStack = r.value; }
+        const c = workingCard();
+        const field = c?.fields.find((f) => f.name === name);
+        if (!c || !field) return;
+        const r = setFieldText(working, c.id, field.id, value);
+        if (!r.ok) return;
+        working = r.value;
+        ops.push({ kind: 'setField', cardId: c.id, fieldId: field.id, value });
       },
       getButton(name) {
-        const c = currentStack.cards[currentStack.currentCardIndex];
-        return c?.buttons.find((b) => b.name === name)?.name ?? '';
+        return workingCard()?.buttons.find((b) => b.name === name)?.name ?? '';
       },
       setButton(_name, _value) { /* no-op for now */ },
       goToCard(target) {
         const idx = typeof target === 'number'
           ? target - 1  // 1-based HyperTalk index → 0-based
-          : currentStack.cards.findIndex((c) => c.name === target);
-        if (idx >= 0 && idx < currentStack.cards.length) {
-          currentStack = { ...currentStack, currentCardIndex: idx };
-        }
+          : working.cards.findIndex((c) => c.name === target);
+        if (idx >= 0 && idx < working.cards.length) recordGoTo(idx);
       },
       goToNext() {
-        const r = navigateNext(currentStack);
-        if (r.ok) { currentStack = r.value; }
+        const r = navigateNext(working);
+        if (r.ok) recordGoTo(r.value.currentCardIndex);
       },
       goToPrev() {
-        const r = navigatePrev(currentStack);
-        if (r.ok) { currentStack = r.value; }
+        const r = navigatePrev(working);
+        if (r.ok) recordGoTo(r.value.currentCardIndex);
       },
       showDialog(message) {
         // Surface answer() calls as script errors for now (they use the same error UI)
-        setScriptError(message);
+        if (isMountedRef.current) setScriptError(message);
       },
     };
 
-    // Execute
-    const interpResult = interpret(parseResult.value, 'mouseUp', env);
-    if (interpResult.kind === 'error' || interpResult.kind === 'stepLimitExceeded') {
-      const msg = `Script error (line ${interpResult.error.line ?? '?'}): ${interpResult.error.message}`;
-      console.error(msg);
-      setScriptError(msg);
-      return;
-    }
+    const applyOps = (latest: Stack): Stack => {
+      let next = latest;
+      for (const op of ops) {
+        if (op.kind === 'setField') {
+          const r = setFieldText(next, op.cardId, op.fieldId, op.value);
+          if (r.ok) next = r.value;
+        } else {
+          const idx = next.cards.findIndex((c) => c.id === op.cardId);
+          if (idx >= 0) next = { ...next, currentCardIndex: idx };
+        }
+      }
+      return next;
+    };
 
-    // Commit any stack mutations produced during execution.
-    setStack(currentStack);
+    try {
+      const interpResult = await interpretAsync(parseResult.value, 'mouseUp', env);
+      if (!isMountedRef.current) return;
+      if (interpResult.kind === 'error' || interpResult.kind === 'stepLimitExceeded') {
+        const msg = `Script error (line ${interpResult.error.line ?? '?'}): ${interpResult.error.message}`;
+        console.error(msg);
+        // Req 10.3: keep changes made before a failed ask-agent statement.
+        // Other script errors discard all changes, as before.
+        if (askFailed && ops.length > 0) setStack(applyOps);
+        setScriptError(msg);
+        return;
+      }
+      if (ops.length > 0) setStack(applyOps);
+    } finally {
+      pendingRef.current.delete(buttonId);
+      removePending(buttonId);
+    }
   }
 
   return (
@@ -467,6 +568,7 @@ function BrowseModeApp(): JSX.Element {
           onCanvasBackgroundClick={handleCanvasBackgroundClick}
           onObjectDrag={handleObjectDrag}
           onObjectArrowMove={handleObjectArrowMove}
+          pendingButtonIds={pendingAgentButtons}
         />
         </div>
         {mode === 'author' && (
@@ -477,6 +579,7 @@ function BrowseModeApp(): JSX.Element {
             onRename={handleRename}
             onFieldText={handleFieldText}
             onScript={handleScript}
+            onPersona={handlePersona}
             error={panelError}
           />
         )}

@@ -3,6 +3,7 @@ import { ok, err, type Result, type EngineError } from './result';
 
 export const CANVAS_WIDTH = 512;
 export const CANVAS_HEIGHT = 342;
+export const MAX_PERSONA_LENGTH = 500;
 
 const BUTTON_SIZE = { w: 80, h: 24 };
 const FIELD_SIZE = { w: 160, h: 48 };
@@ -187,4 +188,30 @@ export function setObjectScript(
     button: (b) => ok({ ...b, script }),
     field: (f) => ok({ ...f, script }),
   });
+}
+
+export function setButtonPersona(
+  stack: Stack,
+  cardId: string,
+  buttonId: string,
+  persona: string,
+): R {
+  return updateObject(
+    stack,
+    cardId,
+    buttonId,
+    {
+      button: (b) => {
+        if (persona.length > MAX_PERSONA_LENGTH) {
+          return err(`Persona must be at most ${MAX_PERSONA_LENGTH} characters`);
+        }
+        if (persona === '') {
+          const { persona: _drop, ...rest } = b;
+          return ok(rest);
+        }
+        return ok({ ...b, persona });
+      },
+    },
+    'Button not found',
+  );
 }
