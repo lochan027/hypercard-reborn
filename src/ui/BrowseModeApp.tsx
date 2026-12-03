@@ -20,6 +20,7 @@ import {
   addCard,
   deleteCard,
   moveObject,
+  resizeObject,
   saveStack,
   importStackFromText,
   createBlankStack,
@@ -245,6 +246,26 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
     }
   }
 
+  function handlePanelMove(x: number, y: number): void {
+    if (!selected) return;
+    const result = moveObject(stack, selected.cardId, selected.objectId, x, y);
+    if (result.ok) {
+      editStack(result.value);
+      setPanelError(null);
+    } else {
+      setPanelError(result.error.message);
+    }
+  }
+  function handlePanelResize(w: number, h: number): void {
+    if (!selected) return;
+    const result = resizeObject(stack, selected.cardId, selected.objectId, w, h);
+    if (result.ok) {
+      editStack(result.value);
+      setPanelError(null);
+    } else {
+      setPanelError(result.error.message);
+    }
+  }
   function handleToggleMode(): void {
     if (mode === 'author') {
       // Leaving author mode: drop selection and any toolbar error.
@@ -703,6 +724,8 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
             onFieldText={handleFieldText}
             onScript={handleScript}
             onPersona={handlePersona}
+            onMove={handlePanelMove}
+            onResize={handlePanelResize}
             error={panelError}
           />
         )}

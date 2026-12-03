@@ -25,6 +25,11 @@ All LLM calls go through the serverless function at `/api/agent`.
 | `LLM_API_KEY` | Credential for the LLM provider. Read only from the environment. |
 
 For local use, copy `.env.example` to `.env` and set `LLM_API_KEY`. `.env` is gitignored. Never commit a real key.
+### Local development
+`npm run dev` serves `/api/agent` itself, so you do not need the Vercel CLI. A dev-only Vite plugin (`dev/agent-api-plugin.ts`) routes `POST /api/agent` to the handler in `api/agent.ts`. Edits to `api/` take effect on the next request without a restart.
+1. Optional: copy `.env.example` to `.env` and set `LLM_API_KEY`. Without it, the endpoint runs in demo mode.
+2. Run `npm run dev` and open the URL Vite prints.
+The plugin reads `.env`, `.env.local` and `.env.development` into the dev server process only. A variable already set in your shell takes precedence. The key is never exposed to the browser. The plugin is not part of `npm run build` or `npm run preview`, and tests do not load it.
 
 ### Demo mode
 

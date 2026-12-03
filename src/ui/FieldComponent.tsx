@@ -68,6 +68,7 @@ function FieldComponent({
         top: y,
         width: w,
         height: h,
+        zIndex: 1,
         ...(selected ? SELECTED_STYLE : {}),
         ...(author ? { touchAction: 'none' } : {}),
       }}

@@ -98,7 +98,7 @@ describe('SidePanel — presentation', () => {
 
   it('labels the name input "Name / Label" for a button and shows no text area', () => {
     mount(panel({ kind: 'button', button }));
-    expect(labelTexts()).toEqual(['Name / Label', 'Persona']);
+    expect(labelTexts()).toEqual(['Name / Label', 'Persona', 'X', 'Y', 'Width', 'Height']);
     // Only the Script editor textarea is present; no field "Text" textarea.
     const areas = Array.from(container.querySelectorAll('textarea'));
     expect(areas.map((a) => a.getAttribute('aria-label'))).toEqual(['Script']);
@@ -107,7 +107,7 @@ describe('SidePanel — presentation', () => {
 
   it('labels the name input "Name" and adds a "Text" textarea for a field', () => {
     mount(panel({ kind: 'field', field }));
-    expect(labelTexts()).toEqual(['Name', 'Text']);
+    expect(labelTexts()).toEqual(['Name', 'Text', 'X', 'Y', 'Width', 'Height']);
     expect(container.querySelector('textarea')!.value).toBe(field.text);
   });
 

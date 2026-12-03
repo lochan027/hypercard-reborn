@@ -4,10 +4,30 @@ import { ok, err, type Result, type EngineError } from './result';
 export const CANVAS_WIDTH = 512;
 export const CANVAS_HEIGHT = 342;
 export const MAX_PERSONA_LENGTH = 500;
+export const MIN_OBJECT_WIDTH = 20;
+export const MIN_OBJECT_HEIGHT = 16;
 
 const BUTTON_SIZE = { w: 80, h: 24 };
 const FIELD_SIZE = { w: 160, h: 48 };
 const DEFAULT_POS = { x: 16, y: 16 };
+
+const PLACE_STEP = 8;
+
+function overlaps(a: Rect, b: Rect): boolean {
+  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+}
+
+/** First position (row-major, grid step) where a w x h object fits without overlapping; falls back to the default position. */
+export function findFreeRect(card: Card, size: { w: number; h: number }): Rect {
+  const taken = [...card.buttons, ...card.fields].map((o) => o.rect);
+  for (let y = DEFAULT_POS.y; y + size.h <= CANVAS_HEIGHT; y += PLACE_STEP) {
+    for (let x = DEFAULT_POS.x; x + size.w <= CANVAS_WIDTH; x += PLACE_STEP) {
+      const r = { x, y, ...size };
+      if (!taken.some((t) => overlaps(r, t))) return r;
+    }
+  }
+  return { ...DEFAULT_POS, ...size };
+}
 
 type R<T = Stack> = Result<T, EngineError>;
 
@@ -67,7 +87,7 @@ export function addButton(stack: Stack, cardId: string): R {
     const button: Button = {
       id: newId(),
       name: 'New Button',
-      rect: { ...DEFAULT_POS, ...BUTTON_SIZE },
+      rect: findFreeRect(card, BUTTON_SIZE),
       style: 'default',
     };
     return ok({ ...card, buttons: [...card.buttons, button] });
@@ -79,7 +99,7 @@ export function addField(stack: Stack, cardId: string): R {
     const field: Field = {
       id: newId(),
       name: 'New Field',
-      rect: { ...DEFAULT_POS, ...FIELD_SIZE },
+      rect: findFreeRect(card, FIELD_SIZE),
       text: '',
     };
     return ok({ ...card, fields: [...card.fields, field] });
@@ -150,6 +170,37 @@ export function moveObject(
   });
 }
 
+function clampSize(value: number, min: number, canvas: number): number {
+  return Math.max(min, Math.min(Math.round(value), canvas));
+}
+function resizeRect(rect: Rect, w: number, h: number): Rect {
+  const nw = clampSize(w, MIN_OBJECT_WIDTH, CANVAS_WIDTH);
+  const nh = clampSize(h, MIN_OBJECT_HEIGHT, CANVAS_HEIGHT);
+  // Keep the top-left corner where possible; shift it only if the new size would overflow.
+  return {
+    x: Math.max(0, Math.min(rect.x, CANVAS_WIDTH - nw)),
+    y: Math.max(0, Math.min(rect.y, CANVAS_HEIGHT - nh)),
+    w: nw,
+    h: nh,
+  };
+}
+/**
+ * Resize an object, clamping to MIN_OBJECT_WIDTH x MIN_OBJECT_HEIGHT and to
+ * the canvas. The object is shifted up/left only when needed to stay inside.
+ */
+export function resizeObject(
+  stack: Stack,
+  cardId: string,
+  objectId: string,
+  w: number,
+  h: number,
+): R {
+  if (!Number.isFinite(w) || !Number.isFinite(h)) return err('Size must be a number');
+  return updateObject(stack, cardId, objectId, {
+    button: (b) => ok({ ...b, rect: resizeRect(b.rect, w, h) }),
+    field: (f) => ok({ ...f, rect: resizeRect(f.rect, w, h) }),
+  });
+}
 export function renameObject(
   stack: Stack,
   cardId: string,

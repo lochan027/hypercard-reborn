@@ -23,6 +23,7 @@ export const SELECTED_STYLE = {
   outline: '2px solid #000000',
   outlineOffset: 2,
   boxShadow: '0 0 0 2px #FFFFFF',
+  zIndex: 3,
 } as const;
 
 function ButtonComponent({
@@ -79,6 +80,7 @@ function ButtonComponent({
         top: y,
         width: w,
         height: h,
+        zIndex: 2,
         ...(selected ? SELECTED_STYLE : {}),
         ...(mode === 'author' ? { touchAction: 'none' } : {}),
       }}

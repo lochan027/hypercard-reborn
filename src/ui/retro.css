@@ -129,6 +129,20 @@
   margin-top: 2px;
 }
 
+.hc-side-panel-geometry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8px;
+  margin: 0 0 8px;
+  padding: 4px 6px 0;
+  border: var(--hc-border);
+}
+
+.hc-side-panel-geometry legend {
+  padding: 0 4px;
+  font-weight: bold;
+}
+
 .hc-side-panel-error {
   border: var(--hc-border);
   padding: 2px 4px;

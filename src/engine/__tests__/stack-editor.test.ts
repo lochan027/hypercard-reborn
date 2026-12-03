@@ -23,7 +23,7 @@ function makeStack(): Stack {
         id: 'c1',
         name: 'One',
         backgroundId: 'bg1',
-        buttons: [{ id: 'b1', name: 'Btn', rect: { x: 0, y: 0, w: 80, h: 24 }, style: 'default' }],
+        buttons: [{ id: 'b1', name: 'Btn', rect: { x: 400, y: 300, w: 80, h: 24 }, style: 'default' }],
         fields: [],
       },
       { id: 'c2', name: 'Two', backgroundId: 'bg2', buttons: [], fields: [] },
