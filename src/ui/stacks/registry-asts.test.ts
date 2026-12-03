@@ -27,7 +27,11 @@ const snapshot = JSON.parse(
 
 describe('built-in stack scripts keep their pre-change ASTs (Req 8.4)', () => {
   const current: Record<string, string> = {};
-  for (const entry of stackRegistry) {
+  // Only compare entries that the snapshot already covers (keys are `<id>.<path>`);
+  // newer registry entries are not part of the pre-change snapshot.
+  const snapshotKeys = Object.keys(snapshot);
+  const snapshotted = stackRegistry.filter((e) => snapshotKeys.some((k) => k.startsWith(`${e.id}.`)));
+  for (const entry of snapshotted) {
     const scripts: Record<string, string> = {};
     collectScripts(entry.stack, '', scripts);
     for (const [p, src] of Object.entries(scripts)) current[`${entry.id}${p}`] = src;
