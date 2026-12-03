@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run engine tests on save",
+      "trigger": "PostFileSave",
+      "description": "Runs the engine test suite when a non-test file in src/engine is saved.",
+      "matcher": "(^|/)src/engine/(?!__tests__/)(?!.*\\.test\\.ts$).+\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A non-test file in src/engine was saved. Run `npm test -- src/engine` once. If all tests pass, reply with one line saying so. If any fail, summarize the failures in two or three lines: failing test names and the key assertion or error. Do not edit any files and do not attempt fixes."
+      }
+    }
+  ]
+}

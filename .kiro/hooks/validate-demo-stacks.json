@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate demo stacks",
+      "trigger": "PostFileSave",
+      "description": "Runs the demo stack tests when a non-test file in src/ui/stacks is saved.",
+      "matcher": "(^|/)src/ui/stacks/(?!.*\\.test\\.ts$).+\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A demo stack file in src/ui/stacks was saved. Run `npm test -- src/ui/stacks` once. Report in two or three lines whether every stack still validates and every script parses. If anything fails, name the stack and the validation or parse error. Do not edit any files and do not attempt fixes."
+      }
+    }
+  ]
+}

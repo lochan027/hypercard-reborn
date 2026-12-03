@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep language reference current",
+      "trigger": "PostFileSave",
+      "description": "Updates docs/language-reference.md when the parser or tokenizer is saved.",
+      "matcher": "(^|/)src/engine/(parser|tokenizer)\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "src/engine/parser.ts or src/engine/tokenizer.ts was saved. Read both files (read-only) and update docs/language-reference.md so it lists every supported command and every supported expression form, each with one short example. Create the file if it does not exist. Remove entries for syntax that is no longer supported. Modify only docs/language-reference.md. Do not edit any other file, including source and tests. Reply with one line stating whether the document changed."
+      }
+    }
+  ]
+}
