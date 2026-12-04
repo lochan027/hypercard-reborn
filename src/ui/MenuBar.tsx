@@ -33,23 +33,25 @@ export function MenuBar(props: MenuBarProps): React.JSX.Element {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
+        gap: '8px',
         padding: '0 8px',
         zIndex: 1000,
         boxSizing: 'border-box',
       }}
     >
       {/* Stack name */}
-      <span style={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      {/* minWidth 0 lets a long name truncate instead of pushing the buttons past the right padding. */}
+      <span style={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
         {stackName}
       </span>
 
       {/* Card position indicator */}
-      <span style={{ flexShrink: 0, margin: '0 8px' }}>
+      <span style={{ flexShrink: 0 }}>
         {`Card ${currentCardIndex + 1} of ${totalCards}`}
       </span>
 
       {/* Navigation buttons */}
-      <div style={{ display: 'flex', gap: '4px', flexShrink: 0 }}>
+      <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
         {onOpenStack && (
           <button
             type="button"
@@ -65,7 +67,7 @@ export function MenuBar(props: MenuBarProps): React.JSX.Element {
             type="button"
             onClick={onNewStack}
             className="hc-button"
-            style={{ padding: '0 6px', height: '16px', fontSize: '11px', marginRight: '4px' }}
+            style={{ padding: '0 6px', height: '16px', fontSize: '11px' }}
           >
             New Stack
           </button>
@@ -82,7 +84,6 @@ export function MenuBar(props: MenuBarProps): React.JSX.Element {
             padding: '0 6px',
             height: '16px',
             fontSize: '11px',
-            marginRight: '4px',
             ...(isAuthor
               ? {
                   backgroundColor: 'var(--hc-black)',

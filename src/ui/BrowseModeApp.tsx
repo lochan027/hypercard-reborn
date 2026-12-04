@@ -48,6 +48,8 @@ interface Selection {
 }
 
 const toolbarButtonStyle: CSSProperties = { padding: '2px 8px' };
+/** Space kept between the card and the edges of its area, in screen pixels. */
+const CARD_AREA_MARGIN = 16;
 
 type RecordedOp =
   | { kind: 'setField'; cardId: string; fieldId: string; value: string }
@@ -700,8 +702,20 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
             <button type="button" className="hc-button" style={toolbarButtonStyle} onClick={handleDismissImportError}>Dismiss</button>
           </div>
         )}
-        <div style={{ flex: 1, overflow: 'hidden', display: 'flex' }}>
-        <div style={{ flex: 1, overflow: 'hidden' }}>
+        <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', display: 'flex' }}>
+        {/* Card area: everything below the menu bar (and left of the side panel in author mode).
+            The padding is the card's margin; CardView fits and centres the card inside it. */}
+        <div
+          style={{
+            flex: 1,
+            minWidth: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            padding: CARD_AREA_MARGIN,
+            boxSizing: 'border-box',
+            overflow: 'hidden',
+          }}
+        >
         <CardView
           stack={stack}
           onFieldChange={handleFieldChange}
