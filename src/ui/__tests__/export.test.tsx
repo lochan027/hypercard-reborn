@@ -61,7 +61,7 @@ describe('Export', () => {
   });
 
   it('downloads <stack name>.json containing saveStack(stack), then revokes the URL', async () => {
-    click(container.querySelector('[aria-label="Author mode"]')!);
+    click(container.querySelector('[data-testid="mode-toggle"]')!);
 
     const createUrl = vi.fn(() => 'blob:mock-url');
     const revokeUrl = vi.fn();

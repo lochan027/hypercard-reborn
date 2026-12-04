@@ -93,39 +93,41 @@ describe('MenuBar — navigation callbacks', () => {
 
 describe('MenuBar — mode toggle (author-mode Requirements 1.1, 1.2)', () => {
   const props = { ...DEFAULT_PROPS, onPrev: vi.fn(), onNext: vi.fn() };
-  const getSwitch = (c: HTMLElement) => c.querySelector<HTMLButtonElement>('[role="switch"]')!;
-
-  it('renders a native button switch with accessible name "Author mode"', () => {
+  const getSwitch = (c: HTMLElement) => c.querySelector<HTMLButtonElement>('[data-testid="mode-toggle"]')!;
+  const buttonNamed = (c: HTMLElement, name: string) =>
+    Array.from(c.querySelectorAll<HTMLButtonElement>('button')).filter((b) => b.textContent === name);
+  it('renders a native button whose accessible name is its visible label', () => {
     const { container } = render(<MenuBar {...props} mode="browse" onToggleMode={vi.fn()} />);
     const sw = getSwitch(container);
     expect(sw).not.toBeNull();
     expect(sw.tagName.toLowerCase()).toBe('button');
-    expect(sw.getAttribute('aria-label')).toBe('Author mode');
+    expect(sw.getAttribute('type')).toBe('button');
+    // No aria-label or switch role: the name comes from the visible text, so they always match.
+    expect(sw.hasAttribute('aria-label')).toBe(false);
+    expect(sw.hasAttribute('role')).toBe(false);
+    expect(sw.hasAttribute('aria-checked')).toBe(false);
+    expect(sw.textContent).toBe('Author Mode');
     expect(sw.disabled).toBe(false);
   });
-
-  it('reflects browse mode', () => {
+  it('offers "Author Mode" while browsing', () => {
     const { container } = render(<MenuBar {...props} mode="browse" onToggleMode={vi.fn()} />);
-    const sw = getSwitch(container);
-    expect(sw.getAttribute('aria-checked')).toBe('false');
-    expect(sw.textContent).toBe('Browse');
+    expect(getSwitch(container).textContent).toBe('Author Mode');
+    expect(buttonNamed(container, 'Browse Mode')).toHaveLength(0);
   });
-
-  it('reflects author mode', () => {
+  it('offers "Browse Mode" while authoring', () => {
     const { container } = render(<MenuBar {...props} mode="author" onToggleMode={vi.fn()} />);
-    const sw = getSwitch(container);
-    expect(sw.getAttribute('aria-checked')).toBe('true');
-    expect(sw.textContent).toBe('Author');
+    expect(getSwitch(container).textContent).toBe('Browse Mode');
+    expect(buttonNamed(container, 'Author Mode')).toHaveLength(0);
   });
-
   it('defaults to browse when mode is omitted', () => {
     const { container } = render(<MenuBar {...props} onToggleMode={vi.fn()} />);
-    expect(getSwitch(container).getAttribute('aria-checked')).toBe('false');
+    expect(getSwitch(container).textContent).toBe('Author Mode');
   });
-
   it('renders no toggle when onToggleMode is not provided', () => {
     const { container } = render(<MenuBar {...props} />);
-    expect(container.querySelector('[role="switch"]')).toBeNull();
+    expect(container.querySelector('[data-testid="mode-toggle"]')).toBeNull();
+    expect(buttonNamed(container, 'Author Mode')).toHaveLength(0);
+    expect(buttonNamed(container, 'Browse Mode')).toHaveLength(0);
   });
 
   it('calls onToggleMode on click', () => {

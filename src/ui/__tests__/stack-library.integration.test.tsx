@@ -84,7 +84,7 @@ async function pressEscape(): Promise<void> {
 
 /** Switch to author mode and add a button: marks the stack Dirty. */
 async function makeEdit(): Promise<void> {
-  await click(container.querySelector('[aria-label="Author mode"]')!);
+  await click(container.querySelector('[data-testid="mode-toggle"]')!);
   await click(buttonByText('Add Button'));
 }
 

@@ -81,6 +81,8 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
   const openerRef = useRef<HTMLElement | null>(null);
   useAutosave(stack, autosaveEnabled);
   const [scriptError, setScriptError] = useState<string | null>(null);
+  /** Measured menu bar height; 0 until measured, then the CSS default is replaced. */
+  const [menuHeight, setMenuHeight] = useState(0);
   const [mode, setMode] = useState<Mode>('browse');
   const [selected, setSelected] = useState<Selection | null>(null);
   const [toolbarError, setToolbarError] = useState<string | null>(null);
@@ -632,6 +634,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
         onToggleMode={handleToggleMode}
         onOpenStack={handleOpenStack}
         onNewStack={handleNewStack}
+        onHeightChange={setMenuHeight}
       />
       {restoreCandidate !== null && (
         <RestorePrompt onRestore={handleRestore} onStartFresh={handleStartFresh} />
@@ -651,7 +654,7 @@ function BrowseModeApp({ agentHook }: BrowseModeAppProps = {}): React.JSX.Elemen
           onClose={restoreFocus}
         />
       )}
-      <div style={{ marginTop: 'var(--hc-menu-height)', flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ marginTop: menuHeight > 0 ? menuHeight : 'var(--hc-menu-height)', flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
         {mode === 'author' && (
           <div
             role="toolbar"

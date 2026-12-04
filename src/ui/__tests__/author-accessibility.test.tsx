@@ -39,7 +39,7 @@ function roleOf(el: HTMLElement): string {
 }
 
 function enterAuthorMode(): void {
-  fireEvent.click(screen.getByRole('switch', { name: 'Author mode' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Author Mode' }));
 }
 
 /** Tabs through the document once and returns every element that received focus. */

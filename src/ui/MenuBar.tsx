@@ -1,5 +1,5 @@
+import { useEffect, useRef } from 'react';
 import './retro.css';
-
 interface MenuBarProps {
   stackName: string;
   currentCardIndex: number; // 0-based
@@ -10,106 +10,60 @@ interface MenuBarProps {
   onToggleMode?: () => void;
   onOpenStack?: () => void;
   onNewStack?: () => void;
+  /** Reports the bar's rendered height, which grows if it wraps at narrow widths. */
+  onHeightChange?: (height: number) => void;
 }
-
+/** Visible label of the mode toggle: the mode you get by clicking it. */
+export function modeToggleLabel(mode: 'browse' | 'author'): string {
+  return mode === 'author' ? 'Browse Mode' : 'Author Mode';
+}
 export function MenuBar(props: MenuBarProps): React.JSX.Element {
-  const { stackName, currentCardIndex, totalCards, onPrev, onNext, mode = 'browse', onToggleMode, onOpenStack, onNewStack } = props;
-  const isAuthor = mode === 'author';
-
+  const { stackName, currentCardIndex, totalCards, onPrev, onNext, mode = 'browse', onToggleMode, onOpenStack, onNewStack, onHeightChange } = props;
+  const barRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el || !onHeightChange) return;
+    const report = () => {
+      if (el.offsetHeight > 0) onHeightChange(el.offsetHeight);
+    };
+    report();
+    const observer = new ResizeObserver(report);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [onHeightChange]);
   return (
-    <div
-      className="hc-menu-bar"
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: 'var(--hc-menu-height)',
-        backgroundColor: 'var(--hc-black)',
-        color: 'var(--hc-white)',
-        borderBottom: 'var(--hc-border)',
-        fontFamily: 'var(--hc-font)',
-        fontSize: '12px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '8px',
-        padding: '0 8px',
-        zIndex: 1000,
-        boxSizing: 'border-box',
-      }}
-    >
-      {/* Stack name */}
-      {/* minWidth 0 lets a long name truncate instead of pushing the buttons past the right padding. */}
-      <span style={{ fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
-        {stackName}
-      </span>
-
+    <div className="hc-menu-bar" ref={barRef}>
+      {/* Stack name; truncates instead of pushing the buttons past the right padding. */}
+      <span className="hc-menu-bar__name">{stackName}</span>
       {/* Card position indicator */}
-      <span style={{ flexShrink: 0 }}>
-        {`Card ${currentCardIndex + 1} of ${totalCards}`}
-      </span>
-
-      {/* Navigation buttons */}
-      <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
+      <span className="hc-menu-bar__position">{`Card ${currentCardIndex + 1} of ${totalCards}`}</span>
+      {/* Menu buttons */}
+      <div className="hc-menu-bar__actions">
         {onOpenStack && (
-          <button
-            type="button"
-            onClick={onOpenStack}
-            className="hc-button"
-            style={{ padding: '0 6px', height: '16px', fontSize: '11px' }}
-          >
+          <button type="button" onClick={onOpenStack} className="hc-button">
             Open Stack...
           </button>
         )}
         {onNewStack && (
-          <button
-            type="button"
-            onClick={onNewStack}
-            className="hc-button"
-            style={{ padding: '0 6px', height: '16px', fontSize: '11px' }}
-          >
+          <button type="button" onClick={onNewStack} className="hc-button">
             New Stack
           </button>
         )}
         {onToggleMode && (
-        <button
-          type="button"
-          role="switch"
-          aria-checked={isAuthor}
-          aria-label="Author mode"
-          onClick={onToggleMode}
-          className="hc-button"
-          style={{
-            padding: '0 6px',
-            height: '16px',
-            fontSize: '11px',
-            ...(isAuthor
-              ? {
-                  backgroundColor: 'var(--hc-black)',
-                  color: 'var(--hc-white)',
-                  border: '2px solid var(--hc-white)',
-                }
-              : {}),
-          }}
-        >
-          {isAuthor ? 'Author' : 'Browse'}
-        </button>
+          // A plain button whose accessible name is its visible label (the action it performs).
+          <button
+            type="button"
+            onClick={onToggleMode}
+            className="hc-button hc-menu-bar__mode"
+            data-testid="mode-toggle"
+          >
+            {modeToggleLabel(mode)}
+          </button>
         )}
-        <button
-          aria-label="Previous card"
-          onClick={onPrev}
-          className="hc-button"
-          style={{ padding: '0 6px', height: '16px', fontSize: '11px' }}
-        >
+        <button type="button" aria-label="Previous card" onClick={onPrev} className="hc-button">
           ◀
         </button>
-        <button
-          aria-label="Next card"
-          onClick={onNext}
-          className="hc-button"
-          style={{ padding: '0 6px', height: '16px', fontSize: '11px' }}
-        >
+        <button type="button" aria-label="Next card" onClick={onNext} className="hc-button">
           ▶
         </button>
       </div>

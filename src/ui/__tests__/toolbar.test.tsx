@@ -56,7 +56,7 @@ function tool(label: string): HTMLButtonElement | undefined {
   );
 }
 
-const enterAuthor = () => click(container.querySelector('[aria-label="Author mode"]')!);
+const enterAuthor = () => click(container.querySelector('[data-testid="mode-toggle"]')!);
 const app = () => container.firstElementChild!;
 const selectedId = () => app().getAttribute('data-selected-id');
 const cardIndicator = () => container.textContent!.match(/Card (\d+) of (\d+)/)!.slice(1).map(Number);

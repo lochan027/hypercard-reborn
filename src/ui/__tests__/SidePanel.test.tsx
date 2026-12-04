@@ -79,7 +79,7 @@ function canvasButtonTexts(): string[] {
 function enterAuthorAndSelect(name: string): void {
   mount(<BrowseModeApp />);
   act(() => {
-    container.querySelector<HTMLButtonElement>('[aria-label="Author mode"]')!.click();
+    container.querySelector<HTMLButtonElement>('[data-testid="mode-toggle"]')!.click();
   });
   const target = Array.from(container.querySelectorAll<HTMLElement>('button, textarea')).find(
     (el) => el.textContent === name || (el as HTMLTextAreaElement).value === name,
@@ -147,7 +147,7 @@ describe('SidePanel — wired in BrowseModeApp', () => {
   it('shows "Nothing selected" in author mode before selecting', () => {
     mount(<BrowseModeApp />);
     act(() => {
-      container.querySelector<HTMLButtonElement>('[aria-label="Author mode"]')!.click();
+      container.querySelector<HTMLButtonElement>('[data-testid="mode-toggle"]')!.click();
     });
     expect(container.textContent).toContain('Nothing selected');
   });

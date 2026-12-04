@@ -52,7 +52,7 @@ async function click(el: Element): Promise<void> {
 }
 
 function toggle(): HTMLButtonElement {
-  return container.querySelector<HTMLButtonElement>('[aria-label="Author mode"]')!;
+  return container.querySelector<HTMLButtonElement>('[data-testid="mode-toggle"]')!;
 }
 
 function nextCardButton(): HTMLButtonElement {
@@ -64,15 +64,19 @@ function nextCardButton(): HTMLButtonElement {
 }
 
 describe('BrowseModeApp — mode toggle', () => {
+  // The toggle names the mode it switches to; the app root reports the current mode.
+  const appMode = () => container.firstElementChild!.getAttribute('data-mode');
   it('starts in browse mode', async () => {
-    expect(toggle().getAttribute('aria-checked')).toBe('false');
+    expect(appMode()).toBe('browse');
+    expect(toggle().textContent).toBe('Author Mode');
   });
-
   it('switches to author mode and back', async () => {
     await click(toggle());
-    expect(toggle().getAttribute('aria-checked')).toBe('true');
+    expect(appMode()).toBe('author');
+    expect(toggle().textContent).toBe('Browse Mode');
     await click(toggle());
-    expect(toggle().getAttribute('aria-checked')).toBe('false');
+    expect(appMode()).toBe('browse');
+    expect(toggle().textContent).toBe('Author Mode');
   });
 
   it('browse behavior is unaffected after a round trip through author mode', async () => {

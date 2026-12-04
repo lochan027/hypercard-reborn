@@ -24,7 +24,7 @@ beforeEach(() => {
   document.body.appendChild(container);
   root = createRoot(container);
   act(() => root.render(<BrowseModeApp />));
-  act(() => container.querySelector<HTMLButtonElement>('[aria-label="Author mode"]')!.click());
+  act(() => container.querySelector<HTMLButtonElement>('[data-testid="mode-toggle"]')!.click());
   const canvasButton = container.querySelector<HTMLButtonElement>('button[aria-pressed]')!;
   act(() => canvasButton.click());
 });

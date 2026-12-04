@@ -34,7 +34,7 @@ beforeEach(() => {
   act(() => {
     root.render(<BrowseModeApp />);
   });
-  click(container.querySelector('[aria-label="Author mode"]')!);
+  click(container.querySelector('[data-testid="mode-toggle"]')!);
 });
 
 afterEach(() => {
@@ -112,7 +112,7 @@ describe('author mode selection', () => {
   });
 
   it('in browse mode clicking a button does not select', () => {
-    click(container.querySelector('[aria-label="Author mode"]')!);
+    click(container.querySelector('[data-testid="mode-toggle"]')!);
     click(nextBtn());
     expect(selectedId()).toBeNull();
   });

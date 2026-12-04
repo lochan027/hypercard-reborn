@@ -7,7 +7,6 @@ import { describe, it, expect, afterEach, beforeAll, beforeEach } from 'vitest';
 import { createRoot, type Root } from 'react-dom/client';
 import { act } from 'react';
 import BrowseModeApp from '../BrowseModeApp';
-import { MenuBar } from '../MenuBar';
 import { fitCardScale, MIN_CARD_SCALE, MAX_CARD_SCALE } from '../CardView';
 
 beforeAll(() => {
@@ -92,7 +91,7 @@ describe.each([
   beforeEach(() => {
     restoreSize = mockAreaSize(width, height);
     mountApp();
-    click(container.querySelector('[aria-label="Author mode"]')!);
+    click(container.querySelector('[data-testid="mode-toggle"]')!);
   });
 
   it('scales the canvas uniformly and sizes the centred frame to match', () => {
@@ -135,39 +134,10 @@ describe('layout', () => {
     const area = frame().parentElement!.parentElement!;
     expect(area.style.padding).toBe('16px');
     expect(area.nextElementSibling).toBeNull();
-    click(container.querySelector('[aria-label="Author mode"]')!);
+    click(container.querySelector('[data-testid="mode-toggle"]')!);
     const areaAfter = frame().parentElement!.parentElement!;
     expect(areaAfter.nextElementSibling?.getAttribute('aria-label')).toBe('Object properties');
   });
 });
 
-describe('menu bar spacing', () => {
-  it('has 8px padding at both edges and 8px between items', () => {
-    container = document.createElement('div');
-    document.body.appendChild(container);
-    root = createRoot(container);
-    const noop = (): void => {};
-    act(() =>
-      root.render(
-        <MenuBar
-          stackName="S"
-          currentCardIndex={0}
-          totalCards={2}
-          onPrev={noop}
-          onNext={noop}
-          onToggleMode={noop}
-          onOpenStack={noop}
-          onNewStack={noop}
-        />,
-      ),
-    );
-    const bar = container.querySelector<HTMLElement>('.hc-menu-bar')!;
-    expect(bar.style.padding).toBe('0px 8px');
-    expect(bar.style.gap).toBe('8px');
-    const buttons = bar.lastElementChild as HTMLElement;
-    expect(buttons.style.gap).toBe('8px');
-    for (const b of Array.from(buttons.querySelectorAll<HTMLElement>('button'))) {
-      expect(b.style.marginRight).toBe('');
-    }
-  });
-});
+// Menu bar spacing now lives in retro.css; see menu-bar-layout.test.tsx.

@@ -35,7 +35,7 @@ beforeEach(() => {
   });
   act(() => {
     container
-      .querySelector('[aria-label="Author mode"]')!
+      .querySelector('[data-testid="mode-toggle"]')!
       .dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });
 });
@@ -83,7 +83,7 @@ const alertEl = (): Element | null => container.querySelector('[role="alert"]');
 describe('Import', () => {
   it('shows an Import button only in author mode', () => {
     expect(importButton()).toBeDefined();
-    click(container.querySelector('[aria-label="Author mode"]')!);
+    click(container.querySelector('[data-testid="mode-toggle"]')!);
     expect(importButton()).toBeUndefined();
   });
 

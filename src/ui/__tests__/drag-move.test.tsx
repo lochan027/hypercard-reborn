@@ -46,7 +46,7 @@ beforeEach(() => {
     root.render(<BrowseModeApp />);
   });
   act(() => {
-    container.querySelector('[aria-label="Author mode"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    container.querySelector('[data-testid="mode-toggle"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   });
 });
 
@@ -109,7 +109,7 @@ describe('dragging in author mode', () => {
 
   it('does not move objects in browse mode', () => {
     act(() => {
-      container.querySelector('[aria-label="Author mode"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      container.querySelector('[data-testid="mode-toggle"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
     pointer(about(), 'pointerdown', 0, 0);
     pointer(about(), 'pointermove', 100, 100);

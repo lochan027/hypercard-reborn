@@ -80,7 +80,7 @@ function setValue(el: HTMLInputElement, value: string): void {
 function enterAuthorAndSelect(name: string): void {
   mount(<BrowseModeApp />);
   act(() => {
-    container.querySelector<HTMLButtonElement>('[aria-label="Author mode"]')!.click();
+    container.querySelector<HTMLButtonElement>('[data-testid="mode-toggle"]')!.click();
   });
   const target = Array.from(container.querySelectorAll<HTMLElement>('button, textarea')).find(
     (el) => el.textContent === name || (el as HTMLTextAreaElement).value === name,
