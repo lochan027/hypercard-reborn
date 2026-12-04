@@ -26,8 +26,12 @@
 
 .hc-dialog__title {
   margin: 0 0 12px;
+  /* Override the global h2 rule in index.css (light grey text in dark mode). */
+  color: var(--hc-black);
+  font-family: var(--hc-font);
   font-size: 12px;
   font-weight: bold;
+  letter-spacing: normal;
 }
 
 .hc-dialog__message {
