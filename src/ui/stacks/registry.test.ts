@@ -24,6 +24,7 @@ describe('stackRegistry (Property 3)', () => {
       'flashcards',
       'story-adventure',
       'notes-summarizer',
+      'learn-hypertalk',
     ]);
   });
 
@@ -33,6 +34,7 @@ describe('stackRegistry (Property 3)', () => {
       'Flashcards',
       'Story Adventure',
       'Notes Summarizer',
+      'Learn HyperTalk',
     ]);
   });
 

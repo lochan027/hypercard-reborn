@@ -33,6 +33,7 @@ export const sampleStack: Stack = {
           name: 'About',
           style: 'default',
           rect: { x: 10, y: 300, w: 80, h: 28 },
+          script: 'on mouseUp\n  go to card 2\nend mouseUp',
         },
       ],
       fields: [

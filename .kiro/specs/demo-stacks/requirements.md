@@ -166,7 +166,7 @@ Constraints that apply to every requirement:
 #### Acceptance Criteria
 
 1. THE test `src/ui/stacks/registry-asts.test.ts` SHALL keep checking that the `welcome` stack scripts parse to the stored ASTs in `builtin-stack-asts.json`, and SHALL ignore Registry_Entries whose id has no entry in that file.
-2. THE file `src/engine/__tests__/fixtures/builtin-stack-asts.json` SHALL stay unchanged, because it records pre-change ASTs and the Demo_Stacks use the new syntax.
+2. THE existing entries in `src/engine/__tests__/fixtures/builtin-stack-asts.json` SHALL stay unchanged, because they record pre-change ASTs and the Demo_Stacks use the new syntax. New entries MAY be added when a `welcome` stack script is added deliberately (for example the "About" button's `mouseUp` script); each new entry SHALL hold the script source and the AST the current parser produces for it.
 3. THE tests `registry.test.ts`, `LibraryDialogs.test.tsx`, `stack-library.integration.test.tsx` and `app-resilience.property.test.tsx` SHALL pass without edits, other than edits that make the test iterate over the whole Registry.
 4. THE comment in `registry.ts` stating that it is the only place built-in stacks are listed SHALL remain true.
 5. WHEN a Registry_Entry is added in a later change, THE `registry-asts.test.ts` SHALL pass without an edit unless the new entry's id has an entry in the fixture file.

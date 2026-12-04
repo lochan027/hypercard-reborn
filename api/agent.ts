@@ -1,5 +1,5 @@
 import { demoAnswer } from './_agent/demo.js'
-import { callLlmApi } from './_agent/llm.js'
+import { callLlmApi, readLlmConfig } from './_agent/llm.js'
 import { clientIp, rateLimiter } from './_agent/rate-limit.js'
 import { parseAgentRequest } from './_agent/validation.js'
 
@@ -40,13 +40,15 @@ export default async function handler(req: AgentHttpRequest, res: AgentHttpRespo
     return
   }
   const { prompt, persona } = parsed.value
-  const apiKey = process.env.LLM_API_KEY ?? ''
-  if (apiKey === '') {
+  // Demo mode unless LLM_API_KEY and LLM_MODEL are both set.
+  const config = readLlmConfig()
+  if (config === null) {
     res.status(200).json({ text: demoAnswer(prompt, persona) })
     return
   }
-  const result = await callLlmApi(prompt, persona, apiKey)
+  const result = await callLlmApi(prompt, persona, config)
   if (!result.ok) {
+    if (result.retryAfterSeconds !== undefined) res.setHeader('Retry-After', String(result.retryAfterSeconds))
     sendError(res, result.status, result.message)
     return
   }

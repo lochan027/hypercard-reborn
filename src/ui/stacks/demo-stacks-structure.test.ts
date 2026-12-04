@@ -9,6 +9,7 @@ import { sampleStack } from '../sample-stack';
 import { flashcardsStack } from './flashcards';
 import { storyAdventureStack } from './story-adventure';
 import { notesSummarizerStack } from './notes-summarizer';
+import { learnHyperTalkStack } from './learn-hypertalk';
 
 const CANVAS_W = 512;
 const CANVAS_H = 342;
@@ -41,6 +42,12 @@ const demos: Demo[] = [
     stack: notesSummarizerStack,
     welcomeField: 'Welcome',
     welcomeMentions: ['Summarize'],
+  },
+  {
+    label: 'Learn HyperTalk',
+    stack: learnHyperTalkStack,
+    welcomeField: 'Lesson',
+    welcomeMentions: ['Click me', 'Next lesson'],
   },
 ];
 

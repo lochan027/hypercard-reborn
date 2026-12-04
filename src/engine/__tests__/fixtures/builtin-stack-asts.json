@@ -18,6 +18,29 @@
       ]
     }
   },
+  "welcome.cards[0].buttons[1].script": {
+    "source": "on mouseUp\n  go to card 2\nend mouseUp",
+    "ast": {
+      "ok": true,
+      "value": [
+        {
+          "kind": "HandlerDecl",
+          "name": "mouseUp",
+          "body": [
+            {
+              "kind": "GoToCardStmt",
+              "target": {
+                "kind": "NumberLit",
+                "value": 2
+              },
+              "line": 2
+            }
+          ],
+          "line": 1
+        }
+      ]
+    }
+  },
   "welcome.cards[1].buttons[0].script": {
     "source": "on mouseUp\n  go previous card\nend mouseUp",
     "ast": {

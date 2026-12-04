@@ -202,6 +202,17 @@
   font-weight: bold;
 }
 
+/* Beginner hint under the script editor: black on white, dotted 2px frame. */
+.hc-script-hint {
+  margin: 4px 0 0;
+  padding: 2px 4px;
+  border: 2px dotted var(--hc-black);
+  background-color: var(--hc-white);
+  color: var(--hc-black);
+  font-family: var(--hc-font);
+  white-space: pre-wrap;
+}
+
 /* Agent button waiting on the LLM: dithered 1-bit fill, black on white. */
 .hc-button.hc-button--pending,
 .hc-button.hc-button--pending:hover {

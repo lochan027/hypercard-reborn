@@ -163,6 +163,7 @@ export function SidePanel({
                 value={selected.kind === 'button' ? selected.button.script ?? '' : selected.field.script ?? ''}
                 onChange={(s) => onScript?.(s)}
                 aria-label="Script"
+                objectKind={selected.kind}
               />
             </div>
           </>
